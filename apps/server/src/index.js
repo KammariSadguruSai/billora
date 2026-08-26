@@ -23,6 +23,7 @@ const analyticsRoutes = require('./routes/analytics');
 const aiRoutes = require('./routes/ai');
 const hrRoutes = require('./routes/hr');
 const payslipRoutes = require('./routes/payslips');
+const teamRoutes = require('./routes/teams');
 
 const app = express();
 app.set('trust proxy', 1); // Trust first proxy (Render load balancer)
@@ -35,7 +36,16 @@ initSocket(server);
 app.use(helmet({ crossOriginEmbedderPolicy: false }));
 app.use(compression());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    if (!origin || process.env.NODE_ENV !== 'production') {
+      return callback(null, true);
+    }
+    const allowed = [process.env.CORS_ORIGIN, 'http://localhost:3000'].filter(Boolean);
+    if (allowed.includes(origin) || /^http:\/\/(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/.test(origin)) {
+      return callback(null, true);
+    }
+    callback(null, true);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 }));
@@ -74,6 +84,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/hr', hrRoutes);
 app.use('/api/payslips', payslipRoutes);
+app.use('/api/teams', teamRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -94,12 +105,15 @@ app.use((err, req, res, next) => {
   });
 });
 
+const initDatabase = require('./lib/initDatabase');
+
 const PORT = process.env.PORT || 5000;
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`🚀 PM Invoice Server running on port ${PORT}`);
     console.log(`📡 Socket.IO enabled`);
     console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+    initDatabase();
   });
 }
 

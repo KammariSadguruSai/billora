@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState, useEffect } from 'react'
 import { projectsApi, tasksApi, usersApi } from '@/lib/api'
 import { useParams, useRouter } from 'next/navigation'
-import { ArrowLeft, BarChart3, CheckSquare, Users, Calendar, Settings, Kanban, List, Clock, TrendingUp, MessageCircle, Plus, ChevronRight, FileCheck, ClipboardList, HelpCircle } from 'lucide-react'
+import { ArrowLeft, BarChart3, CheckSquare, Users, Calendar, Settings, Kanban, List, Clock, TrendingUp, MessageCircle, Plus, ChevronRight, FileCheck, ClipboardList, HelpCircle, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import Link from 'next/link'
@@ -23,6 +24,50 @@ const STATUS_COLORS: Record<string, string> = {
   on_hold: 'bg-orange-500/20 text-orange-400',
   completed: 'bg-indigo-500/20 text-indigo-400',
   cancelled: 'bg-red-500/20 text-red-400',
+}
+
+function DeleteProjectDialog({ project, onDelete }: { project: any, onDelete?: () => void }) {
+  const [open, setOpen] = useState(false)
+  const qc = useQueryClient()
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => projectsApi.delete(project.id) as any,
+    onSuccess: () => {
+      toast.success('Project deleted successfully!')
+      qc.invalidateQueries({ queryKey: ['projects'] })
+      setOpen(false)
+      if (onDelete) onDelete()
+    },
+    onError: (err: any) => toast.error(err?.error || 'Failed to delete project'),
+  })
+
+  return (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger render={
+        <Button variant="outline" className="w-full sm:w-auto border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 gap-1.5 font-bold cursor-pointer">
+          <Trash2 className="w-4 h-4 text-rose-500" /> Delete Project
+        </Button>
+      } />
+      <AlertDialogContent className="glass bg-card border border-border/80 max-w-md rounded-2xl p-6 shadow-2xl text-foreground">
+        <AlertDialogHeader>
+          <AlertDialogTitle className="text-foreground font-extrabold text-lg">Delete Project</AlertDialogTitle>
+          <AlertDialogDescription className="text-muted-foreground text-sm font-medium">
+            Are you sure you want to delete <span className="font-bold text-foreground">"{project.name}"</span>? This will archive the project and hide it from all views.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter className="mt-4 flex gap-2 justify-end">
+          <AlertDialogCancel className="rounded-xl border border-border/80 text-foreground font-semibold px-4">Cancel</AlertDialogCancel>
+          <AlertDialogAction 
+            onClick={(e) => { e.preventDefault(); mutate(); }} 
+            disabled={isPending}
+            className="bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl px-4 border-0 shadow-md"
+          >
+            {isPending ? 'Deleting...' : 'Delete Project'}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
 }
 
 function ApproveProjectDialog({ project, onSuccess }: { project: any, onSuccess: () => void }) {
@@ -307,6 +352,9 @@ export default function ProjectDetailPage() {
   const requestTasks = allTasks.filter((t: any) => t.tags?.includes('testing_request') || t.tags?.includes('collaboration_request'))
   const members = project.project_members || []
 
+  const is100Percent = Number(project.progress || 0) >= 100
+  const statusKey = (is100Percent && project.status !== 'cancelled') ? 'completed' : project.status
+
   return (
     <div className="space-y-6 max-w-5xl">
       {/* Back button */}
@@ -324,7 +372,7 @@ export default function ProjectDetailPage() {
             <div>
               <div className="flex items-center gap-3 flex-wrap">
                 <h1 className="text-2xl font-bold">{project.name}</h1>
-                <Badge className={`text-xs capitalize ${STATUS_COLORS[project.status] || ''}`}>{project.status?.replace('_', ' ')}</Badge>
+                <Badge className={`text-xs capitalize ${STATUS_COLORS[statusKey] || ''}`}>{statusKey?.replace('_', ' ')}</Badge>
                 <Badge variant="outline" className="text-xs border-slate-950/[0.06] dark:border-white/10 capitalize">{project.priority}</Badge>
               </div>
               <p className="text-slate-500 dark:text-gray-400 text-sm mt-1 max-w-lg">{project.description}</p>
@@ -342,6 +390,9 @@ export default function ProjectDetailPage() {
               }} variant="outline" className="w-full sm:w-auto border-green-500/30 text-green-600 dark:text-green-500 hover:bg-green-500/10 gap-1.5 font-medium">
                 <MessageCircle className="w-4 h-4" /> Notify Client
               </Button>
+            )}
+            {['admin', 'manager'].includes(user?.role || '') && (
+              <DeleteProjectDialog project={project} onDelete={() => router.push('/dashboard/projects')} />
             )}
             <Link href={`/dashboard/projects/${id}/kanban`} className="w-full sm:w-auto">
               <Button className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white border-0 gap-2"><Kanban className="w-4 h-4" /> Open Kanban</Button>

@@ -6,11 +6,21 @@ const api = axios.create({
   withCredentials: false,
 })
 
-// Request interceptor – attach token
+// Request interceptor – attach token & handle dynamic local IP for mobile browsers
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('pm_token')
     if (token) config.headers.Authorization = `Bearer ${token}`
+
+    // Dynamically replace localhost with actual IP when accessed on mobile/Wi-Fi
+    const hostname = window.location.hostname
+    if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
+      if (config.baseURL && (config.baseURL.includes('localhost') || config.baseURL.includes('127.0.0.1'))) {
+        config.baseURL = config.baseURL
+          .replace('localhost', hostname)
+          .replace('127.0.0.1', hostname)
+      }
+    }
   }
   return config
 })
@@ -85,6 +95,16 @@ export const paymentsApi = {
   list: (params?: any) => api.get('/payments', { params }),
   create: (data: any) => api.post('/payments', data),
   verify: (id: string) => api.patch(`/payments/${id}/verify`),
+  processDummyPayment: (data: any) => api.post('/payments/dummy/process', data),
+}
+
+// ─── Teams ────────────────────────────────────────────────────────────────────
+export const teamsApi = {
+  list: (params?: any) => api.get('/teams', { params }),
+  get: (id: string) => api.get(`/teams/${id}`),
+  create: (data: any) => api.post('/teams', data),
+  update: (id: string, data: any) => api.patch(`/teams/${id}`, data),
+  delete: (id: string) => api.delete(`/teams/${id}`),
 }
 
 // ─── Clients ──────────────────────────────────────────────────────────────────

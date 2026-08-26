@@ -11,8 +11,27 @@ function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+function SheetTrigger({
+  render,
+  children,
+  ...props
+}: SheetPrimitive.Trigger.Props) {
+  let resolvedRender = render
+  if (React.isValidElement(render) && children) {
+    resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)
+  } else if (!resolvedRender && React.isValidElement(children)) {
+    resolvedRender = children
+  }
+
+  return (
+    <SheetPrimitive.Trigger
+      data-slot="sheet-trigger"
+      render={resolvedRender}
+      {...props}
+    >
+      {!resolvedRender ? children : undefined}
+    </SheetPrimitive.Trigger>
+  )
 }
 
 function SheetClose({ ...props }: SheetPrimitive.Close.Props) {

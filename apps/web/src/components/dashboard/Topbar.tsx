@@ -66,9 +66,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/60 group-hover:text-muted-foreground transition-colors" />
           <input
             placeholder="Quick search..."
-            className="pl-9 pr-10 w-48 lg:w-56 bg-slate-500/[0.03] dark:bg-white/[0.02] hover:bg-slate-500/[0.06] dark:hover:bg-white/[0.04] focus:bg-slate-500/[0.08] dark:focus:bg-white/[0.06] border border-slate-200/60 dark:border-white/5 focus:border-indigo-500/30 h-9 text-xs rounded-xl text-foreground placeholder:text-muted-foreground/50 focus:outline-none transition-all duration-300"
+            className="pl-9 pr-10 w-48 lg:w-56 bg-card border border-border/80 focus:border-indigo-500/50 h-9.5 text-xs rounded-xl text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-2xs transition-all duration-200"
           />
-          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:flex items-center gap-0.5 text-[9px] text-muted-foreground/35 font-mono bg-slate-500/5 dark:bg-white/5 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-white/5 select-none font-bold">
+          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:flex items-center gap-0.5 text-[9px] text-muted-foreground/50 font-mono bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/60 select-none font-bold">
             <Command className="w-2.5 h-2.5" />K
           </kbd>
         </div>
@@ -76,7 +76,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         {/* Quick Creator CTA */}
         {['admin', 'manager'].includes(user?.role || '') && (
           <Link href="/dashboard/projects/new" className="hidden sm:block">
-            <Button size="sm" className="h-9 text-xs px-3.5 gap-1.5 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 border-0 text-white font-bold rounded-xl shadow-md shadow-indigo-500/10 hover:shadow-indigo-500/20 transition-all duration-300">
+            <Button variant="gradient" size="sm" className="h-9.5 text-xs px-3.5 gap-1.5 rounded-xl font-bold">
               <Plus className="w-3.5 h-3.5 text-white" />
               <span>Add Workspace</span>
             </Button>
@@ -86,22 +86,22 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         {/* Theme Controller */}
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-500/[0.02] dark:bg-white/[0.02] hover:bg-slate-500/[0.05] dark:hover:bg-white/[0.05] border border-slate-200/60 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/10 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer"
+          className="w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border/80 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer shadow-2xs"
           title="Switch appearance scheme"
         >
           {theme === 'dark'
             ? <Sun className="w-4 h-4 text-indigo-400" />
-            : <Moon className="w-4 h-4 text-purple-400" />}
+            : <Moon className="w-4 h-4 text-purple-600" />}
         </button>
  
         {/* Alerts Center */}
         <Link href="/dashboard/notifications"
-          className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-slate-500/[0.02] dark:bg-white/[0.02] hover:bg-slate-500/[0.05] dark:hover:bg-white/[0.05] border border-slate-200/60 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/10 text-muted-foreground hover:text-foreground transition-all duration-200"
+          className="relative w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border/80 text-muted-foreground hover:text-foreground transition-all duration-200 shadow-2xs"
           title="Activity notifications"
         >
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-indigo-500 border border-slate-900 rounded-full text-[9px] text-white flex items-center justify-center font-extrabold shadow-md shadow-indigo-500/20 animate-pulse">
+            <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-indigo-500 border border-background rounded-full text-[9px] text-white flex items-center justify-center font-extrabold shadow-md shadow-indigo-500/20 animate-pulse">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}

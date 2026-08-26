@@ -6,6 +6,7 @@ import { paymentsApi, invoicesApi } from '@/lib/api'
 import { useAuthStore } from '@/lib/store'
 import { CreditCard, CheckCircle, XCircle, Upload, Search, Filter, Eye } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { CheckoutDialog } from '@/components/CheckoutDialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -115,6 +116,7 @@ export default function PaymentsPage() {
     onError: () => toast.error('Verification failed'),
   })
 
+
   if (isClient) {
     const invoices = invoicesData?.data || []
     const totalPaid = invoices.reduce((s: number, i: any) => s + parseFloat(i.amount_paid || 0), 0)
@@ -169,7 +171,9 @@ export default function PaymentsPage() {
                       </td>
                       <td className="px-5 py-4">
                         {!isFullyPaid && (
-                          <Button size="sm" onClick={() => toast('Redirecting to payment gateway...', { description: 'Payment integration pending.' })} className="h-7 text-[10px] px-3 gradient-brand border-0 text-white">Pay Now</Button>
+                          <CheckoutDialog invoice={inv}>
+                            <Button size="sm" className="h-7 text-[10px] px-3 gradient-brand border-0 text-white">Pay Now</Button>
+                          </CheckoutDialog>
                         )}
                       </td>
                     </motion.tr>
@@ -184,7 +188,9 @@ export default function PaymentsPage() {
     )
   }
 
-  const payments = paymentsData?.data || []
+  const payments = Array.isArray(paymentsData?.data)
+    ? paymentsData.data
+    : (Array.isArray(paymentsData) ? paymentsData : [])
   const totalVerified = payments.filter((p: any) => p.status === 'verified').reduce((s: number, p: any) => s + parseFloat(p.amount || 0), 0)
   const totalPending = payments.filter((p: any) => p.status === 'pending').reduce((s: number, p: any) => s + parseFloat(p.amount || 0), 0)
 
@@ -192,8 +198,8 @@ export default function PaymentsPage() {
     <div className="space-y-6 max-w-5xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Payments</h1>
-          <p className="text-slate-500 dark:text-gray-400 text-sm mt-1">₹{totalVerified.toLocaleString()} verified · ₹{totalPending.toLocaleString()} pending</p>
+          <h1 className="text-2xl font-extrabold text-foreground">Payments</h1>
+          <p className="text-muted-foreground text-sm mt-1 font-semibold">₹{totalVerified.toLocaleString()} verified · ₹{totalPending.toLocaleString()} pending</p>
         </div>
         {['admin', 'manager'].includes(user?.role || '') && <UploadPaymentDialog onSuccess={refetchPayments} />}
       </div>
@@ -201,13 +207,13 @@ export default function PaymentsPage() {
       {/* Summary */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Total', value: payments.length, class: 'text-indigo-600 dark:text-indigo-400' },
-          { label: 'Verified', value: `₹${(totalVerified/1000).toFixed(1)}K`, class: 'text-emerald-600 dark:text-emerald-400' },
-          { label: 'Pending', value: `₹${(totalPending/1000).toFixed(1)}K`, class: 'text-amber-600 dark:text-amber-400' },
+          { label: 'Total Payments', value: payments.length, class: 'text-indigo-600 dark:text-indigo-400' },
+          { label: 'Verified Total', value: `₹${(totalVerified/1000).toFixed(1)}K`, class: 'text-emerald-600 dark:text-emerald-400' },
+          { label: 'Pending Total', value: `₹${(totalPending/1000).toFixed(1)}K`, class: 'text-amber-600 dark:text-amber-400' },
         ].map((s, i) => (
-          <div key={i} className="glass-card bg-slate-950/[0.02] dark:bg-card/25 border border-slate-950/[0.06] dark:border-white/10 rounded-xl p-4">
-            <p className="text-sm text-slate-500 dark:text-gray-400 mb-1">{s.label}</p>
-            <p className={`text-xl font-bold ${s.class}`}>{s.value}</p>
+          <div key={i} className="bg-card border border-border/80 rounded-2xl p-4 shadow-2xs dark:border-border/60">
+            <p className="text-sm text-muted-foreground mb-1 font-semibold">{s.label}</p>
+            <p className={`text-xl font-bold font-mono ${s.class}`}>{s.value}</p>
           </div>
         ))}
       </div>
@@ -221,19 +227,19 @@ export default function PaymentsPage() {
           ['failed', 'Failed']
         ].map(([val, label]) => (
           <button key={val} onClick={() => setStatusFilter(val)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${statusFilter === val ? 'bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 dark:border-indigo-500/30' : 'bg-slate-950/[0.02] dark:bg-white/5 text-slate-500 dark:text-gray-400 border border-slate-950/[0.06] dark:border-white/10 hover:border-slate-950/15 dark:hover:border-white/20'}`}>
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${statusFilter === val ? 'bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 dark:border-indigo-500/30 font-bold' : 'bg-card text-muted-foreground border border-border/80 hover:bg-accent hover:text-foreground'}`}>
             {label}
           </button>
         ))}
       </div>
 
       {loadingPayments ? (
-        <div className="space-y-3">{[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 rounded-xl" />)}</div>
+        <div className="space-y-3">{[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl" />)}</div>
       ) : (
-        <div className="glass-card bg-slate-950/[0.02] dark:bg-card/25 border border-slate-950/[0.06] dark:border-white/10 rounded-xl overflow-hidden">
+        <div className="bg-card border border-border/80 rounded-2xl overflow-hidden shadow-2xs dark:border-border/60">
           <table className="w-full">
-            <thead className="border-b border-slate-950/[0.06] dark:border-white/5">
-              <tr className="text-left text-xs text-slate-500 dark:text-gray-400 uppercase tracking-wider">
+            <thead className="border-b border-border/80 bg-muted/40">
+              <tr className="text-left text-xs text-muted-foreground uppercase tracking-wider font-extrabold">
                 <th className="px-5 py-3">Invoice</th>
                 <th className="px-5 py-3">Method</th>
                 <th className="px-5 py-3">Amount</th>
@@ -242,16 +248,16 @@ export default function PaymentsPage() {
                 {['admin', 'manager'].includes(user?.role || '') && <th className="px-5 py-3">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-950/[0.06] dark:divide-white/5 text-slate-700 dark:text-gray-300">
+            <tbody className="divide-y divide-border/60 text-foreground">
               {payments.map((p: any) => (
-                <motion.tr key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-slate-950/[0.02] dark:hover:bg-white/2 transition-colors">
+                <motion.tr key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-accent/40 transition-colors">
                   <td className="px-5 py-4">
                     <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">{p.invoice?.invoice_number || '—'}</p>
-                    {p.transaction_id && <p className="text-xs text-slate-400 dark:text-gray-500 font-mono mt-0.5">{p.transaction_id}</p>}
+                    {p.transaction_id && <p className="text-xs text-muted-foreground font-mono mt-0.5">{p.transaction_id}</p>}
                   </td>
-                  <td className="px-5 py-4 text-sm capitalize text-slate-600 dark:text-gray-300">{p.payment_method?.replace('_', ' ')}</td>
-                  <td className="px-5 py-4 text-sm font-bold text-emerald-600 dark:text-emerald-400">₹{parseFloat(p.amount || 0).toLocaleString()}</td>
-                  <td className="px-5 py-4 text-sm text-slate-500 dark:text-gray-400">{p.payment_date}</td>
+                  <td className="px-5 py-4 text-sm capitalize text-muted-foreground font-medium">{p.payment_method?.replace('_', ' ')}</td>
+                  <td className="px-5 py-4 text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">₹{parseFloat(p.amount || 0).toLocaleString()}</td>
+                  <td className="px-5 py-4 text-sm text-muted-foreground font-medium">{p.payment_date}</td>
                   <td className="px-5 py-4">
                     <Badge className={`text-xs ${STATUS_MAP[p.status]?.class || ''}`}>{STATUS_MAP[p.status]?.label || p.status}</Badge>
                   </td>
@@ -259,12 +265,12 @@ export default function PaymentsPage() {
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
                         {p.status === 'pending' && (
-                          <button onClick={() => verifyMutation.mutate(p.id)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors cursor-pointer" title="Verify">
+                          <button onClick={() => verifyMutation.mutate(p.id)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors cursor-pointer" title="Verify">
                             <CheckCircle className="w-4 h-4" />
                           </button>
                         )}
                         {p.screenshot_url && (
-                          <a href={p.screenshot_url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300">
+                          <a href={p.screenshot_url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors">
                             <Eye className="w-4 h-4" />
                           </a>
                         )}
@@ -275,7 +281,7 @@ export default function PaymentsPage() {
               ))}
             </tbody>
           </table>
-          {payments.length === 0 && <div className="text-center py-16 text-slate-500 dark:text-gray-500"><CreditCard className="w-10 h-10 mx-auto mb-3 opacity-30" /><p>No payments found</p></div>}
+          {payments.length === 0 && <div className="text-center py-16 text-muted-foreground"><CreditCard className="w-10 h-10 mx-auto mb-3 opacity-30" /><p className="font-semibold">No payments found</p></div>}
         </div>
       )}
     </div>

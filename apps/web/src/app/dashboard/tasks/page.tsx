@@ -69,24 +69,24 @@ export default function TasksPage() {
       </div>
 
       {/* Completion bar */}
-      <div className="glass-card bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md p-4 rounded-xl border border-slate-950/[0.06] dark:border-white/10">
+      <div className="bg-card p-4 rounded-2xl border border-border/80 shadow-2xs dark:border-border/60">
         <div className="flex items-center justify-between mb-2 text-sm font-semibold">
-          <span className="text-slate-500 dark:text-gray-400">Overall Completion</span>
+          <span className="text-muted-foreground">Overall Completion</span>
           <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{completionRate}%</span>
         </div>
-        <Progress value={completionRate} className="h-2 bg-slate-950/[0.05] dark:bg-white/5" />
+        <Progress value={completionRate} className="h-2 bg-muted" />
       </div>
 
       {/* Filters */}
       <div className="flex gap-3">
         <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-500 dark:text-gray-400" />
-          <Input placeholder="Search tasks..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground" />
+          <Search className="absolute left-3 top-2.5 w-4 h-4 text-muted-foreground" />
+          <Input placeholder="Search tasks..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 text-foreground" />
         </div>
         <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-          className="rounded-lg bg-slate-950/[0.01] dark:bg-white/5 border border-slate-950/[0.06] dark:border-white/10 text-sm px-3 py-2 text-foreground font-semibold min-w-[140px] focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-950">
-          <option value="" className="text-foreground dark:bg-slate-950">All Status</option>
-          {Object.entries(STATUS_CONFIG).map(([k, v]) => <option key={k} value={k} className="text-foreground dark:bg-slate-950">{v.label}</option>)}
+          className="rounded-xl bg-card border border-border/80 text-sm px-3.5 py-2 text-foreground font-semibold min-w-[140px] focus:outline-none focus:ring-2 focus:ring-indigo-500/25 shadow-2xs cursor-pointer">
+          <option value="" className="text-foreground bg-card">All Status</option>
+          {Object.entries(STATUS_CONFIG).map(([k, v]) => <option key={k} value={k} className="text-foreground bg-card">{v.label}</option>)}
         </select>
       </div>
 
@@ -96,10 +96,10 @@ export default function TasksPage() {
           const count = (grouped[status] || []).length
           return (
             <button key={status} onClick={() => setStatusFilter(statusFilter === status ? '' : status)}
-              className={`p-3 rounded-xl border text-left transition-all ${statusFilter === status ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-slate-950/[0.06] dark:border-white/10 bg-slate-950/[0.02] dark:bg-card/25 hover:bg-slate-950/[0.04] dark:hover:bg-white/5 text-foreground hover:border-slate-950/15 dark:hover:border-white/20'}`}>
+              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer shadow-2xs ${statusFilter === status ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-border/80 bg-card hover:bg-accent text-foreground hover:border-indigo-500/30'}`}>
               <cfg.icon className={`w-4 h-4 mb-1.5 ${cfg.color.split(' ')[1]}`} />
               <div className="text-lg font-bold">{count}</div>
-              <div className="text-xs text-slate-500 dark:text-gray-400 font-bold">{cfg.label}</div>
+              <div className="text-xs text-muted-foreground font-bold">{cfg.label}</div>
             </button>
           )
         })}
@@ -108,7 +108,7 @@ export default function TasksPage() {
       {isLoading ? (
         <div className="space-y-3">{[...Array(5)].map((_, i) => <Skeleton key={i} className="h-20 rounded-xl" />)}</div>
       ) : tasks.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20 text-muted-foreground">
           <CheckSquare className="w-12 h-12 mx-auto mb-4 opacity-30" />
           <p className="font-medium">No tasks found</p>
           <p className="text-sm mt-1">Tasks assigned to you will appear here</p>
@@ -119,7 +119,7 @@ export default function TasksPage() {
             const cfg = STATUS_CONFIG[task.status] || STATUS_CONFIG.todo
             return (
               <motion.div key={task.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
-                className="glass-card bg-slate-950/[0.01] dark:bg-white/[0.01] hover:bg-slate-950/[0.03] dark:hover:bg-white/[0.02] border border-slate-950/[0.06] dark:border-white/10 rounded-xl p-4 flex items-start gap-4 group hover:border-indigo-500/30 transition-all shadow-sm">
+                className="bg-card hover:bg-accent/40 border border-border/80 rounded-2xl p-4 flex items-start gap-4 group hover:border-indigo-500/30 transition-all shadow-2xs dark:border-border/60">
                 {/* Status toggle */}
                 <button onClick={() => updateMutation.mutate({ id: task.id, status: task.status === 'done' ? 'todo' : 'done' })}
                   className={`w-5 h-5 rounded-full border-2 flex-shrink-0 mt-0.5 transition-all ${task.status === 'done' ? 'bg-green-500 border-green-500' : 'border-slate-400 dark:border-gray-500 hover:border-indigo-600 dark:hover:border-indigo-400'}`}>

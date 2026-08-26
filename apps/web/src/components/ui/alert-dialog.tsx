@@ -10,9 +10,26 @@ function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+function AlertDialogTrigger({
+  render,
+  children,
+  ...props
+}: AlertDialogPrimitive.Trigger.Props) {
+  let resolvedRender = render
+  if (React.isValidElement(render) && children) {
+    resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)
+  } else if (!resolvedRender && React.isValidElement(children)) {
+    resolvedRender = children
+  }
+
   return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
+    <AlertDialogPrimitive.Trigger
+      data-slot="alert-dialog-trigger"
+      render={resolvedRender}
+      {...props}
+    >
+      {!resolvedRender ? children : undefined}
+    </AlertDialogPrimitive.Trigger>
   )
 }
 

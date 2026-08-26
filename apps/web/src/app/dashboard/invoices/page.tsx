@@ -2,7 +2,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { invoicesApi, clientsApi } from '@/lib/api'
+import { invoicesApi, clientsApi, paymentsApi } from '@/lib/api'
+import { CheckoutDialog } from '@/components/CheckoutDialog'
 import { Plus, Download, Send, Search, FileText, Eye, MoreVertical, Trash2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -262,6 +263,7 @@ export default function InvoicesPage() {
     onSuccess: () => { toast.success('Invoice deleted!'); qc.invalidateQueries({ queryKey: ['invoices'] }) },
   })
 
+
   const invoices = (data?.data || []).filter((inv: any) =>
     !search || inv.invoice_number?.toLowerCase().includes(search.toLowerCase()) || inv.client?.name?.toLowerCase().includes(search.toLowerCase())
   )
@@ -293,11 +295,11 @@ export default function InvoicesPage() {
       {isLoading ? (
         <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-16 rounded-xl animate-shimmer" />)}</div>
       ) : (
-        <div className="glass-card bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/10 rounded-xl overflow-hidden shadow-lg">
+        <div className="bg-card border border-border/80 rounded-2xl overflow-hidden shadow-2xs dark:border-border/60">
           <div className="overflow-x-auto">
           <table className="w-full min-w-[600px]">
-            <thead className="border-b border-slate-950/[0.06] dark:border-white/5 bg-slate-950/[0.01] dark:bg-white/[0.01]">
-              <tr className="text-left text-xs text-slate-500 dark:text-gray-400 font-extrabold uppercase tracking-wider">
+            <thead className="border-b border-border/80 bg-muted/40">
+              <tr className="text-left text-xs text-muted-foreground font-extrabold uppercase tracking-wider">
                 <th className="px-4 py-3">Invoice #</th>
                 <th className="px-4 py-3">Client</th>
                 <th className="px-4 py-3 hidden md:table-cell">Date</th>
@@ -306,9 +308,9 @@ export default function InvoicesPage() {
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-950/[0.06] dark:divide-white/5">
+            <tbody className="divide-y divide-border/60">
               {invoices.map((inv: any) => (
-                <motion.tr key={inv.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-slate-950/[0.02] dark:hover:bg-white/[0.02] transition-colors">
+                <motion.tr key={inv.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-accent/40 transition-colors">
                   <td className="px-4 py-3 text-sm font-extrabold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">{inv.invoice_number}</td>
                   <td className="px-4 py-3">
                     <p className="text-sm font-extrabold text-foreground whitespace-nowrap">{inv.client?.name}</p>
@@ -350,7 +352,9 @@ export default function InvoicesPage() {
                         <button onClick={() => { if(confirm('Delete this invoice?')) deleteMutation.mutate(inv.id) }} className="text-slate-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
                       )}
                       {user?.role === 'client' && parseFloat(inv.amount_due) > 0 && (
-                        <Button size="sm" onClick={() => toast('Redirecting to payment gateway...', { description: 'Payment integration pending.' })} className="h-7 text-[10px] px-2 gradient-brand border-0 text-white font-bold">Pay</Button>
+                        <CheckoutDialog invoice={inv}>
+                          <Button size="sm" className="h-7 text-[10px] px-2 gradient-brand border-0 text-white font-bold">Pay</Button>
+                        </CheckoutDialog>
                       )}
                     </div>
                   </td>

@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import {
   LayoutDashboard, FolderKanban, CheckSquare, FileText, CreditCard,
   Users, MessageSquare, Bell, Settings, LogOut, ChevronLeft,
-  ChevronRight, Building2, TrendingUp, X, Sparkles, Bot, Receipt
+  ChevronRight, Building2, TrendingUp, X, Sparkles, Bot, Receipt, UserCheck
 } from 'lucide-react'
 import { useAuthStore } from '@/lib/store'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -229,10 +229,15 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
               <div className="flex-1 min-w-0">
                 <p className="text-[11.5px] font-bold truncate text-foreground leading-tight">{user?.full_name}</p>
                 {badge && (
-                  <span className="text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-md leading-none mt-0.5 inline-block">
-                    {/* Light / dark badge colors via Tailwind */}
+                  <span className="mt-0.5 inline-block">
                     <span
-                      className="text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-md"
+                      className="text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-md dark:hidden"
+                      style={{ background: badge.lightBg, color: badge.lightText }}
+                    >
+                      {badge.label}
+                    </span>
+                    <span
+                      className="text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded-md hidden dark:inline-block"
                       style={{ background: badge.darkBg, color: badge.darkText }}
                     >
                       {badge.label}

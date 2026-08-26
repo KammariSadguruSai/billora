@@ -48,6 +48,8 @@ router.get('/rooms/:id/messages', authenticate, async (req, res) => {
   } catch (err) { res.status(500).json({ error: 'Failed to fetch messages' }); }
 });
 
+const { emitToRoom } = require('../socket');
+
 // POST /api/chat/rooms/:id/messages
 router.post('/rooms/:id/messages', authenticate, async (req, res) => {
   try {
@@ -59,8 +61,17 @@ router.post('/rooms/:id/messages', authenticate, async (req, res) => {
       .single();
 
     if (error) throw error;
+
+    // Broadcast live message via Socket.IO
+    try {
+      emitToRoom(req.params.id, 'chat:message', { roomId: req.params.id, message: data });
+    } catch (e) {}
+
     res.status(201).json(data);
-  } catch (err) { res.status(500).json({ error: 'Failed to send message' }); }
+  } catch (err) { 
+    console.error('Send message error:', err);
+    res.status(500).json({ error: 'Failed to send message' }); 
+  }
 });
 
 // POST /api/chat/rooms

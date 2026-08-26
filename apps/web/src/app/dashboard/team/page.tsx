@@ -72,31 +72,31 @@ export default function TeamPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {Object.entries(ROLE_CONFIG).map(([role, cfg]) => (
           <button key={role} onClick={() => setRoleFilter(roleFilter === role ? '' : role)}
-            className={`glass-card border rounded-xl p-4 text-left transition-all cursor-pointer ${roleFilter === role ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-white shadow-md' : 'border-slate-950/[0.06] dark:border-white/10 hover:border-indigo-500/50 dark:hover:border-white/20 hover:bg-slate-950/[0.02] dark:hover:bg-white/[0.02]'}`}>
+            className={`border rounded-2xl p-4 text-left transition-all cursor-pointer shadow-2xs ${roleFilter === role ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-white font-bold' : 'border-border/80 bg-card hover:bg-accent text-foreground hover:border-indigo-500/30'}`}>
             <cfg.icon className={`w-5 h-5 mb-2 ${cfg.color}`} />
-            <p className="text-2xl font-bold text-slate-900 dark:text-white">{byRole[role] || 0}</p>
-            <p className="text-xs text-slate-500 dark:text-gray-400 capitalize mt-0.5">{role}s</p>
+            <p className="text-2xl font-bold text-foreground">{byRole[role] || 0}</p>
+            <p className="text-xs text-muted-foreground capitalize mt-0.5">{role}s</p>
           </button>
         ))}
       </div>
 
       {/* Search */}
       <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-3 w-4 h-4 text-slate-400 dark:text-gray-500" />
-        <Input placeholder="Search employees..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 bg-slate-950/[0.01] dark:bg-white/5 border border-slate-950/[0.06] dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-450 dark:placeholder:text-gray-600 rounded-xl h-10" />
+        <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+        <Input placeholder="Search employees..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 text-foreground rounded-xl h-10" />
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[...Array(6)].map((_, i) => <Skeleton key={i} className="h-28 rounded-xl bg-slate-950/[0.04] dark:bg-white/5 animate-pulse" />)}</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[...Array(6)].map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}</div>
       ) : users.length === 0 ? (
-        <div className="text-center py-20 text-slate-450 dark:text-gray-550"><Users className="w-12 h-12 mx-auto mb-4 opacity-30" /><p>No employees found</p></div>
+        <div className="text-center py-20 text-muted-foreground"><Users className="w-12 h-12 mx-auto mb-4 opacity-30" /><p>No employees found</p></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {users.map((u: any, i: number) => {
             const cfg = ROLE_CONFIG[u.role] || ROLE_CONFIG.member
             return (
               <motion.div key={u.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
-                className="glass-card border border-slate-950/[0.06] dark:border-white/10 rounded-xl p-4 flex items-center gap-4 hover:border-indigo-500/30 dark:hover:border-indigo-500/30 transition-all bg-slate-950/[0.01] dark:bg-white/[0.02] group">
+                className="bg-card border border-border/80 rounded-2xl p-4 flex items-center gap-4 hover:border-indigo-500/30 transition-all shadow-2xs hover:shadow-xs group dark:border-border/60">
                 <Avatar className="w-12 h-12 ring-2 ring-slate-950/[0.04] dark:ring-white/5">
                   <AvatarImage src={u.avatar_url} />
                   <AvatarFallback className="bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-lg font-bold">{u.full_name?.charAt(0) || '?'}</AvatarFallback>

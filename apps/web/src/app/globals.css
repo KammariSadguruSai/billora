@@ -39,71 +39,71 @@
 }
 
 /* ══════════════════════════════════════════════
-   LIGHT MODE
+   LIGHT MODE — Ultra-crisp, high-contrast, premium light
 ══════════════════════════════════════════════ */
 :root {
-  --background:          222 47% 96%;
+  --background:          210 40% 98%;
   --foreground:          222 47% 11%;
 
-  --card:                222 47% 98%;
+  --card:                0 0% 100%;
   --card-foreground:     222 47% 11%;
 
   --popover:             0 0% 100%;
   --popover-foreground:  222 47% 11%;
 
-  --primary:             246 82% 58%;
+  --primary:             243 75% 59%;
   --primary-foreground:  210 40% 98%;
 
-  --secondary:           222 47% 94%;
-  --secondary-foreground: 222 25% 30%;
-  --muted:               222 47% 94%;
-  --muted-foreground:    222 25% 42%;
-  --accent:              222 47% 92%;
+  --secondary:           214 32% 93%;
+  --secondary-foreground: 222 47% 15%;
+  --muted:               214 32% 93%;
+  --muted-foreground:    215 25% 38%;
+  --accent:              214 32% 91%;
   --accent-foreground:   222 47% 11%;
 
   --destructive:         0 84% 60%;
   --destructive-foreground: 210 40% 98%;
 
-  --border:              222 47% 88%;
-  --input:               222 47% 88%;
-  --ring:                246 82% 58%;
+  --border:              214 32% 88%;
+  --input:               214 32% 88%;
+  --ring:                243 75% 59%;
   --radius:              0.875rem;
 
-  --chart-1: 246 82% 58%;
-  --chart-2: 190 90% 45%;
-  --chart-3: 140 70% 45%;
-  --chart-4: 45  90% 55%;
-  --chart-5: 330 80% 60%;
+  --chart-1: 243 75% 59%;
+  --chart-2: 190 90% 42%;
+  --chart-3: 142 70% 40%;
+  --chart-4: 38  92% 50%;
+  --chart-5: 330 80% 55%;
 }
 
 /* ══════════════════════════════════════════════
-   DARK MODE — premium deep navy
+   DARK MODE — Premium deep slate with subtle neon glow
 ══════════════════════════════════════════════ */
 .dark {
   --background:          224 71% 4%;
-  --foreground:          213 31% 95%;
+  --foreground:          213 31% 96%;
 
-  --card:                224 65% 6%;
-  --card-foreground:     213 31% 95%;
+  --card:                224 60% 7%;
+  --card-foreground:     213 31% 96%;
 
-  --popover:             224 68% 5%;
-  --popover-foreground:  213 31% 95%;
+  --popover:             224 60% 7%;
+  --popover-foreground:  213 31% 96%;
 
   --primary:             245 85% 68%;
   --primary-foreground:  0 0% 100%;
 
-  --secondary:           220 40% 10%;
-  --secondary-foreground: 215 20% 70%;
-  --muted:               220 40% 9%;
-  --muted-foreground:    215 22% 42%;
-  --accent:              220 40% 12%;
-  --accent-foreground:   213 31% 95%;
+  --secondary:           220 40% 11%;
+  --secondary-foreground: 215 20% 75%;
+  --muted:               220 40% 10%;
+  --muted-foreground:    215 22% 55%;
+  --accent:              220 40% 14%;
+  --accent-foreground:   213 31% 96%;
 
   --destructive:         0 72% 51%;
   --destructive-foreground: 0 0% 100%;
 
-  --border:              220 40% 11%;
-  --input:               220 40% 10%;
+  --border:              220 40% 12%;
+  --input:               220 40% 12%;
   --ring:                245 85% 68%;
 
   --chart-1: 245 85% 68%;
@@ -142,7 +142,7 @@ body {
 }
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar        { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track  { background: transparent; }
 ::-webkit-scrollbar-thumb  { background: rgba(99,102,241,0.25); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.45); }
@@ -153,53 +153,69 @@ body {
 
 /* Sidebar glass */
 .sidebar-glass {
-  background: rgba(245, 246, 252, 0.92);
-  border-right: 1px solid rgba(0, 0, 0, 0.07);
-  backdrop-filter: blur(24px) saturate(180%);
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .dark .sidebar-glass {
   background: linear-gradient(
     180deg,
-    rgba(7, 9, 28, 0.97) 0%,
-    rgba(5, 7, 22, 0.99) 100%
+    rgba(11, 15, 25, 0.98) 0%,
+    rgba(8, 12, 20, 0.99) 100%
   );
-  border-right: 1px solid rgba(99, 102, 241, 0.09);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(24px) saturate(180%);
 }
 
 /* Topbar glass */
 .topbar-glass {
-  background: rgba(245, 246, 252, 0.88);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   backdrop-filter: blur(20px) saturate(160%);
 }
 
 .dark .topbar-glass {
-  background: rgba(5, 8, 20, 0.82);
-  border-bottom: 1px solid rgba(99, 102, 241, 0.07);
+  background: rgba(8, 12, 20, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(20px) saturate(160%);
 }
 
 /* Generic glass card */
 .glass {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+.dark .glass {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.015) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: var(--radius);
-  backdrop-filter: blur(16px);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
 .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.22);
-  box-shadow: 0 0 0 1px rgba(99,102,241,0.05), 0 8px 32px rgba(0,0,0,0.4);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.dark .glass-card {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.1), 0 12px 32px rgba(0,0,0,0.5);
 }
 
 /* ══════════════════════════════════════════════

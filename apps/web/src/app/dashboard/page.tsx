@@ -44,7 +44,7 @@ function StatCard({ icon: Icon, label, value, sub, color, href }: any) {
     >
       <Link href={href || '#'}>
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-cyan-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        <Card className="bg-slate-950/[0.02] dark:bg-slate-950/20 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 group-hover:border-indigo-500/20 transition-all duration-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md dark:shadow-xl">
+        <Card className="bg-card border border-border/80 group-hover:border-indigo-500/30 transition-all duration-300 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md dark:border-border/60">
           <CardContent className="p-5 sm:p-6 relative z-10">
             <div className="flex items-start justify-between mb-4">
               <div 

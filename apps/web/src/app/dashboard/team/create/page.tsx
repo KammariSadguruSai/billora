@@ -52,10 +52,10 @@ export default function CreateEmployeePage() {
   const [loading, setLoading] = useState(false)
   const [created, setCreated] = useState<any>(null)
 
-  if (user?.role !== 'admin') {
+  if (user?.role !== 'admin' && user?.role !== 'hr') {
     return (
       <div className="flex items-center justify-center h-96">
-        <p className="text-muted-foreground">Access denied — Admin only</p>
+        <p className="text-muted-foreground">Access denied — Admin or HR only</p>
       </div>
     )
   }
@@ -292,7 +292,7 @@ export default function CreateEmployeePage() {
                 placeholder="Monthly base salary"
                 className="w-full pl-14 pr-4 py-2.5 rounded-xl border border-border bg-muted/40 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring transition-all" />
             </div>
-            <p className="text-[10px] text-muted-foreground mt-1.5">Only visible to Admin. Finance team cannot modify salary.</p>
+            <p className="text-[10px] text-muted-foreground mt-1.5">Only visible to Admin and HR. Finance team cannot modify salary.</p>
           </div>
 
           {/* Email toggle */}

@@ -11,8 +11,27 @@ function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
-function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+function DialogTrigger({
+  render,
+  children,
+  ...props
+}: DialogPrimitive.Trigger.Props) {
+  let resolvedRender = render
+  if (React.isValidElement(render) && children) {
+    resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)
+  } else if (!resolvedRender && React.isValidElement(children)) {
+    resolvedRender = children
+  }
+
+  return (
+    <DialogPrimitive.Trigger
+      data-slot="dialog-trigger"
+      render={resolvedRender}
+      {...props}
+    >
+      {!resolvedRender ? children : undefined}
+    </DialogPrimitive.Trigger>
+  )
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {

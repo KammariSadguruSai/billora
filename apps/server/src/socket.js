@@ -100,6 +100,10 @@ function emitToUser(userId, event, data) {
   if (io) io.to(`user:${userId}`).emit(event, data);
 }
 
+function emitToRoom(roomId, event, data) {
+  if (io) io.to(`room:${roomId}`).emit(event, data);
+}
+
 function emitToProject(projectId, event, data) {
   if (io) io.to(`project:${projectId}`).emit(event, data);
 }
@@ -111,4 +115,4 @@ function broadcastNotification(userIds, notification) {
   });
 }
 
-module.exports = { initSocket, getIO, emitToUser, emitToProject, broadcastNotification };
+module.exports = { initSocket, getIO, emitToUser, emitToProject, emitToRoom, broadcastNotification };

@@ -10,7 +10,12 @@ async function updateProjectProgress(projectId) {
   const { data: tasks } = await supabase.from('tasks').select('status').eq('project_id', projectId);
   if (!tasks) return;
   const progress = tasks.length > 0 ? Math.round((tasks.filter(t => t.status === 'done').length / tasks.length) * 100) : 0;
-  await supabase.from('projects').update({ progress }).eq('id', projectId);
+  
+  const updatePayload = { progress };
+  if (progress >= 100 && tasks.length > 0) {
+    updatePayload.status = 'completed';
+  }
+  await supabase.from('projects').update(updatePayload).eq('id', projectId);
 }
 
 // GET /api/tasks

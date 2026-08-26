@@ -3,6 +3,7 @@ const router = express.Router();
 const supabase = require('../lib/supabase');
 const { authenticate, canManageFinance } = require('../middleware/auth');
 const { emitToUser } = require('../socket');
+const crypto = require('crypto');
 
 // POST /api/payments
 router.post('/', authenticate, async (req, res) => {
@@ -78,6 +79,75 @@ router.patch('/:id/verify', authenticate, canManageFinance, async (req, res) => 
     res.json({ message: 'Payment verified', totalPaid, amountDue, status });
   } catch (err) {
     res.status(500).json({ error: 'Verification failed' });
+  }
+});
+
+// POST /api/payments/dummy/process
+router.post('/dummy/process', authenticate, async (req, res) => {
+  try {
+    const { invoice_id, amount, card_last4, payment_method, reference_number, utr_number } = req.body;
+    
+    const transaction_id = (utr_number || reference_number || ('pay_' + Date.now())).toString();
+    const method = payment_method || (card_last4 ? 'card' : 'upi');
+    const ref = reference_number || utr_number || (card_last4 ? `Card ending in ${card_last4}` : 'UPI Transfer (kammarisadgurusai@upi)');
+
+    // Insert verified payment record
+    const { data: payment, error } = await supabase
+      .from('payments')
+      .insert({ 
+        invoice_id, 
+        amount: parseFloat(amount), 
+        payment_date: new Date().toISOString().split('T')[0], 
+        payment_method: method, 
+        transaction_id: transaction_id,
+        reference_number: ref,
+        status: 'verified' 
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+    
+    // Update invoice amount_paid and status
+    const { data: allPayments } = await supabase
+      .from('payments')
+      .select('amount')
+      .eq('invoice_id', invoice_id)
+      .eq('status', 'verified');
+
+    const totalPaid = allPayments.reduce((sum, p) => sum + parseFloat(p.amount), 0);
+
+    const { data: invoice } = await supabase.from('invoices').select('total').eq('id', invoice_id).single();
+    const amountDue = Math.max(0, invoice.total - totalPaid);
+    const status = amountDue === 0 ? 'paid' : 'partial';
+
+    await supabase.from('invoices').update({
+      amount_paid: totalPaid,
+      amount_due: amountDue,
+      status,
+      ...(status === 'paid' ? { paid_at: new Date().toISOString() } : {}),
+    }).eq('id', invoice_id);
+
+    // Notify admin
+    const { data: admins } = await supabase.from('profiles').select('id').eq('role', 'admin');
+    if (admins?.length) {
+      await supabase.from('notifications').insert(
+        admins.map(a => ({
+          user_id: a.id,
+          title: 'Payment Received',
+          message: `Payment of ₹${amount} received via Dummy Gateway for invoice ${invoice_id}`,
+          type: 'payment',
+          entity_type: 'payment',
+          entity_id: payment.id,
+        }))
+      );
+      admins.forEach(a => emitToUser(a.id, 'notification:new', { type: 'payment', amount }));
+    }
+    
+    res.json({ success: true, message: 'Payment processed successfully', transaction_id });
+  } catch (err) {
+    console.error('Dummy payment error:', err);
+    res.status(500).json({ error: 'Failed to process payment' });
   }
 });
 

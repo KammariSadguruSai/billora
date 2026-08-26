@@ -19,6 +19,7 @@ router.get('/', authenticate, async (req, res) => {
         project_members(user_id, profiles(id, full_name, avatar_url))
       `, { count: 'exact' })
       .eq('is_archived', false)
+      .order('status', { ascending: true })
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
 
@@ -132,9 +133,13 @@ router.post('/', authenticate, async (req, res) => {
 // PATCH /api/projects/:id
 router.patch('/:id', authenticate, isManagerOrAdmin, async (req, res) => {
   try {
+    const updatePayload = { ...req.body, updated_at: new Date().toISOString() };
+    if (updatePayload.progress !== undefined && Number(updatePayload.progress) >= 100) {
+      updatePayload.status = 'completed';
+    }
     const { data, error } = await supabase
       .from('projects')
-      .update({ ...req.body, updated_at: new Date().toISOString() })
+      .update(updatePayload)
       .eq('id', req.params.id)
       .select()
       .single();

@@ -99,8 +99,8 @@ export default function ClientsPage() {
           { label: 'Total Billed', value: `₹${(totalBilled/1000).toFixed(1)}K`, color: 'text-emerald-600 dark:text-emerald-400' },
           { label: 'Outstanding', value: `₹${((totalBilled - totalPaid)/1000).toFixed(1)}K`, color: 'text-amber-600 dark:text-amber-400' },
         ].map((s, i) => (
-          <div key={i} className="glass-card bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/10 rounded-xl p-4 shadow-sm">
-            <p className="text-sm text-slate-500 dark:text-gray-400 mb-1 font-semibold">{s.label}</p>
+          <div key={i} className="bg-card border border-border/80 rounded-2xl p-4 shadow-2xs dark:border-border/60">
+            <p className="text-sm text-muted-foreground mb-1 font-semibold">{s.label}</p>
             <p className={`text-2xl font-extrabold font-mono ${s.color}`}>{s.value}</p>
           </div>
         ))}
@@ -108,20 +108,20 @@ export default function ClientsPage() {
 
       {/* Search */}
       <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-500 dark:text-gray-400" />
-        <Input placeholder="Search clients..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground font-semibold" />
+        <Search className="absolute left-3 top-2.5 w-4 h-4 text-muted-foreground" />
+        <Input placeholder="Search clients..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 text-foreground font-semibold" />
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[...Array(6)].map((_, i) => <Skeleton key={i} className="h-48 rounded-xl" />)}</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[...Array(6)].map((_, i) => <Skeleton key={i} className="h-48 rounded-2xl" />)}</div>
       ) : clients.length === 0 ? (
-        <div className="text-center py-20 text-gray-500"><Building2 className="w-12 h-12 mx-auto mb-4 opacity-30" /><p>No clients yet</p></div>
+        <div className="text-center py-20 text-muted-foreground"><Building2 className="w-12 h-12 mx-auto mb-4 opacity-30" /><p>No clients yet</p></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {clients.map((client: any, i: number) => (
             <motion.div key={client.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
               <Link href={`/dashboard/clients/${client.id}`}>
-                <div className="glass-card bg-slate-950/[0.01] dark:bg-white/[0.01] hover:bg-slate-950/[0.03] dark:hover:bg-white/[0.02] border border-slate-950/[0.06] dark:border-white/10 rounded-xl p-5 cursor-pointer hover:border-indigo-500/30 transition-all shadow-sm hover:shadow-md relative group">
+                <div className="bg-card hover:bg-accent/40 border border-border/80 rounded-2xl p-5 cursor-pointer hover:border-indigo-500/30 transition-all shadow-2xs hover:shadow-md relative group dark:border-border/60">
                   {user?.role === 'admin' && (
                     <button
                       onClick={(e) => handleDelete(e, client.id)}
