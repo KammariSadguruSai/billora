@@ -12,9 +12,11 @@ api.interceptors.request.use((config) => {
     const token = localStorage.getItem('pm_token')
     if (token) config.headers.Authorization = `Bearer ${token}`
 
-    // Dynamically route through Next.js /api rewrite when accessed via LAN/Wi-Fi IP
+    // Only route through local Next.js /api rewrite when accessing a dev backend over LAN/Wi-Fi IP
     const hostname = window.location.hostname
-    if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
+    const isLanIp = /^(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(hostname)
+    const isLocalBase = !config.baseURL || config.baseURL.includes('localhost') || config.baseURL.includes('127.0.0.1')
+    if (isLanIp && isLocalBase) {
       config.baseURL = '/api'
     }
   }
