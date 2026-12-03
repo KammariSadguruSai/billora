@@ -172,21 +172,67 @@ router.delete('/:id', authenticate, isManagerOrAdmin, async (req, res) => {
 router.get('/:id/stats', authenticate, async (req, res) => {
   try {
     const [tasks, timeLogs, invoices] = await Promise.all([
-      supabase.from('tasks').select('status').eq('project_id', req.params.id),
+      supabase.from('tasks').select('status, logged_hours').eq('project_id', req.params.id),
       supabase.from('time_logs').select('hours').eq('project_id', req.params.id),
       supabase.from('invoices').select('total, amount_paid, status').eq('project_id', req.params.id),
     ]);
 
     const taskStats = { total: 0, todo: 0, in_progress: 0, review: 0, done: 0, blocked: 0 };
-    tasks.data?.forEach(t => { taskStats.total++; taskStats[t.status] = (taskStats[t.status] || 0) + 1; });
+    let taskLoggedHours = 0;
+    tasks.data?.forEach(t => {
+      taskStats.total++;
+      taskStats[t.status] = (taskStats[t.status] || 0) + 1;
+      taskLoggedHours += parseFloat(t.logged_hours || 0);
+    });
 
-    const totalHours = timeLogs.data?.reduce((sum, l) => sum + parseFloat(l.hours || 0), 0) || 0;
+    const logHours = timeLogs.data?.reduce((sum, l) => sum + parseFloat(l.hours || 0), 0) || 0;
+    const totalHours = Math.max(logHours, taskLoggedHours);
     const totalBilled = invoices.data?.reduce((sum, i) => sum + parseFloat(i.total || 0), 0) || 0;
     const totalPaid = invoices.data?.reduce((sum, i) => sum + parseFloat(i.amount_paid || 0), 0) || 0;
 
     res.json({ tasks: taskStats, totalHours, totalBilled, totalPaid });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch project stats' });
+  }
+});
+
+// POST /api/projects/:id/time
+router.post('/:id/time', authenticate, async (req, res) => {
+  try {
+    const parsedHours = parseFloat(req.body.hours);
+    if (isNaN(parsedHours) || parsedHours <= 0) {
+      return res.status(400).json({ error: 'Hours must be a positive number' });
+    }
+
+    const { description, logged_date, task_id } = req.body;
+    const { data, error } = await supabase
+      .from('time_logs')
+      .insert({
+        project_id: req.params.id,
+        task_id: task_id || null,
+        user_id: req.user.id,
+        hours: parsedHours,
+        description: description || null,
+        logged_date: logged_date || new Date().toISOString().split('T')[0],
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    if (task_id) {
+      const { data: logs } = await supabase
+        .from('time_logs')
+        .select('hours')
+        .eq('task_id', task_id);
+      const totalTaskHours = logs?.reduce((sum, l) => sum + parseFloat(l.hours || 0), 0) || parsedHours;
+      await supabase.from('tasks').update({ logged_hours: totalTaskHours }).eq('id', task_id);
+    }
+
+    res.status(201).json(data);
+  } catch (err) {
+    console.error('Log project time error:', err);
+    res.status(500).json({ error: 'Failed to log project hours' });
   }
 });
 

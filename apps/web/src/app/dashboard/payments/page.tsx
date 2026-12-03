@@ -36,7 +36,7 @@ function UploadPaymentDialog({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="gradient-brand border-0 text-white gap-2" />}>
+      <DialogTrigger render={<Button className="gap-2 font-semibold" />}>
         <Upload className="w-4 h-4" /> Record Payment
       </DialogTrigger>
       <DialogContent className="glass border-slate-950/[0.06] dark:border-white/10 bg-white dark:bg-card max-w-lg shadow-2xl rounded-2xl text-foreground">
@@ -84,7 +84,7 @@ function UploadPaymentDialog({ onSuccess }: { onSuccess: () => void }) {
             <label className="text-sm text-slate-600 dark:text-gray-300 mb-1.5 block">Notes</label>
             <textarea {...register('notes')} rows={2} className="w-full rounded-lg bg-slate-950/[0.01] dark:bg-white/5 border border-slate-950/[0.06] dark:border-white/10 text-sm px-3 py-2 text-foreground placeholder-slate-400 dark:placeholder-gray-500 resize-none focus:outline-none focus:ring-1 focus:ring-indigo-500/50" />
           </div>
-          <Button type="submit" disabled={isPending} className="w-full gradient-brand border-0 text-white">{isPending ? 'Submitting...' : 'Submit Payment'}</Button>
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">{isPending ? 'Submitting...' : 'Submit Payment'}</Button>
         </form>
       </DialogContent>
     </Dialog>
@@ -172,7 +172,7 @@ export default function PaymentsPage() {
                       <td className="px-5 py-4">
                         {!isFullyPaid && (
                           <CheckoutDialog invoice={inv}>
-                            <Button size="sm" className="h-7 text-[10px] px-3 gradient-brand border-0 text-white">Pay Now</Button>
+                            <Button size="sm" className="h-7 text-[11px] px-3 font-semibold">Pay Now</Button>
                           </CheckoutDialog>
                         )}
                       </td>

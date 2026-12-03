@@ -13,8 +13,9 @@ function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
 function AlertDialogTrigger({
   render,
   children,
+  asChild,
   ...props
-}: AlertDialogPrimitive.Trigger.Props) {
+}: AlertDialogPrimitive.Trigger.Props & { asChild?: boolean }) {
   let resolvedRender = render
   if (React.isValidElement(render) && children) {
     resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)

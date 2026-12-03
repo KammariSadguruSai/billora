@@ -29,42 +29,42 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen gradient-hero flex items-center justify-center p-4">
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm">
               <BarChart3 className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold gradient-text">Billora</span>
+            <span className="text-2xl font-bold text-foreground">Billora</span>
           </Link>
-          <h1 className="text-3xl font-bold mb-2">Forgot Password?</h1>
-          <p className="text-gray-400">We'll send you a reset link</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Forgot Password?</h1>
+          <p className="text-muted-foreground">We'll send you a reset link</p>
         </div>
 
-        <div className="glass-card p-8 rounded-2xl">
+        <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
           {sent ? (
             <div className="text-center py-6">
-              <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-4" />
-              <h2 className="text-xl font-bold mb-2">Check your email</h2>
-              <p className="text-gray-400 text-sm mb-6">We sent a password reset link to <span className="text-white font-medium">{email}</span></p>
+              <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
+              <h2 className="text-xl font-bold text-foreground mb-2">Check your email</h2>
+              <p className="text-muted-foreground text-sm mb-6">We sent a password reset link to <span className="text-foreground font-semibold">{email}</span></p>
               <Link href="/auth/login">
-                <Button variant="outline" className="border-white/10">Back to Sign In</Button>
+                <Button variant="outline">Back to Sign In</Button>
               </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="text-sm font-medium text-gray-300 mb-2 block">Email Address</label>
+                <label className="text-sm font-semibold text-foreground mb-2 block">Email Address</label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                  <Input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="pl-10 bg-white/5 border-white/10" required />
+                  <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="pl-10" required />
                 </div>
               </div>
-              <Button type="submit" disabled={loading} className="w-full gradient-brand border-0 text-white py-5 text-base">
+              <Button type="submit" disabled={loading} className="w-full h-11 text-base font-semibold">
                 {loading ? 'Sending...' : 'Send Reset Link'}
               </Button>
-              <Link href="/auth/login" className="flex items-center justify-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mt-4">
+              <Link href="/auth/login" className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mt-4 font-medium">
                 <ArrowLeft className="w-4 h-4" /> Back to Sign In
               </Link>
             </form>

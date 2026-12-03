@@ -336,8 +336,8 @@ export default function ChatPage() {
                         {!isMe && <p className="text-[11px] font-bold text-muted-foreground px-1">{senderName}</p>}
                         <div className={`p-3.5 rounded-2xl text-sm font-medium leading-relaxed ${
                           isMe 
-                            ? 'gradient-brand text-white rounded-tr-none shadow-md' 
-                            : 'bg-muted/60 text-foreground border border-border/60 rounded-tl-none'
+                            ? 'bg-indigo-600 text-white rounded-tr-none shadow-sm' 
+                            : 'bg-muted text-foreground border border-border rounded-tl-none'
                         }`}>
                           {m.content}
                         </div>
@@ -365,7 +365,7 @@ export default function ChatPage() {
               <Button 
                 type="submit" 
                 disabled={!input.trim() || sendMutation.isPending} 
-                className="h-11 px-5 gradient-brand text-white border-0 font-bold rounded-xl shadow-md gap-2 cursor-pointer shrink-0"
+                className="h-11 px-5 font-semibold rounded-xl shadow-sm gap-2 cursor-pointer shrink-0"
               >
                 <Send className="w-4 h-4" /> Send
               </Button>

@@ -70,7 +70,7 @@ export default function ClientProfilePage() {
         <div className="absolute top-[-50px] right-[-50px] w-[200px] h-[200px] bg-indigo-500/10 rounded-full blur-[60px] pointer-events-none" />
         
         <div className="flex flex-col md:flex-row gap-8 items-start md:items-center relative z-10">
-          <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex flex-shrink-0 items-center justify-center text-white text-4xl font-extrabold shadow-lg shadow-indigo-500/30">
+          <div className="w-24 h-24 rounded-2xl bg-indigo-600 flex flex-shrink-0 items-center justify-center text-white text-4xl font-extrabold shadow-sm">
             {client.name?.charAt(0)?.toUpperCase()}
           </div>
           <div className="flex-1">

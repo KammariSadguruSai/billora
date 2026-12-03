@@ -1,6 +1,6 @@
 'use client'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { projectsApi } from '@/lib/api'
 import { Plus, Search, Filter, Grid3X3, List, MoreVertical, Calendar, Users, BarChart3, Trash2 } from 'lucide-react'
@@ -85,10 +85,10 @@ function ProjectCard({ project }: { project: any }) {
         <div className="group relative p-6 rounded-2xl border border-border/80 bg-card hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 shadow-2xs cursor-pointer overflow-hidden">
           {/* Subtle top indicator line */}
           <div className={`absolute top-0 left-0 right-0 h-1 ${
-            statusKey === 'active' ? 'bg-gradient-to-r from-emerald-500 to-teal-400' :
-            statusKey === 'completed' ? 'bg-gradient-to-r from-indigo-500 to-purple-500' :
-            statusKey === 'on_hold' ? 'bg-gradient-to-r from-amber-500 to-orange-400' :
-            'bg-gradient-to-r from-yellow-400 to-amber-500'
+            statusKey === 'active' ? 'bg-emerald-500' :
+            statusKey === 'completed' ? 'bg-indigo-600' :
+            statusKey === 'on_hold' ? 'bg-amber-500' :
+            'bg-amber-400'
           }`} />
 
           <div className="flex items-start justify-between gap-3 mb-4">
@@ -146,6 +146,12 @@ function CreateProjectDialog({ onSuccess, isClient = false }: { onSuccess: () =>
   const qc = useQueryClient()
   const { register, handleSubmit, reset } = useForm()
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('new') === '1') {
+      setOpen(true)
+    }
+  }, [])
+
   const { mutate, isPending } = useMutation({
     mutationFn: (data: any) => projectsApi.create({ ...data, status: isClient ? 'planning' : data.status }) as any,
     onSuccess: () => {
@@ -160,8 +166,8 @@ function CreateProjectDialog({ onSuccess, isClient = false }: { onSuccess: () =>
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="gradient-brand border-0 text-white font-bold gap-2 rounded-xl shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/35 transition-all duration-300 px-4 h-10" />}>
-        <Plus className="w-4 h-4 text-white" /> {isClient ? 'Request Project' : 'New Project'}
+      <DialogTrigger render={<Button className="font-semibold gap-2 rounded-xl shadow-sm px-4 h-10" />}>
+        <Plus className="w-4 h-4" /> {isClient ? 'Request Project' : 'New Project'}
       </DialogTrigger>
       <DialogContent className="glass border-slate-950/[0.06] dark:border-white/10 bg-white dark:bg-card max-w-lg shadow-2xl rounded-2xl p-6">
         <DialogHeader><DialogTitle className="text-foreground font-extrabold tracking-tight text-xl">{isClient ? 'Request New Project' : 'Create New Project'}</DialogTitle></DialogHeader>
@@ -209,7 +215,7 @@ function CreateProjectDialog({ onSuccess, isClient = false }: { onSuccess: () =>
             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 block">Expected Budget (₹)</label>
             <Input {...register('budget')} type="number" placeholder="50000" className="bg-card text-foreground font-mono" />
           </div>
-          <Button type="submit" disabled={isPending} className="w-full h-11 gradient-brand border-0 text-white font-bold rounded-xl shadow-md text-sm mt-2">
+          <Button type="submit" disabled={isPending} className="w-full h-11 font-semibold rounded-xl shadow-sm text-sm mt-2">
             {isPending ? 'Submitting...' : (isClient ? 'Submit Request' : 'Create Project')}
           </Button>
         </form>

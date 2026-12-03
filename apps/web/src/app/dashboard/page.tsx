@@ -1,12 +1,12 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
 import { motion, AnimatePresence } from 'framer-motion'
-import { dashboardApi } from '@/lib/api'
+import { dashboardApi, meetingsApi } from '@/lib/api'
 import { useAuthStore } from '@/lib/store'
 import {
   TrendingUp, Users, FileText, CreditCard, CheckSquare,
   BarChart3, ArrowUpRight, Clock, FolderKanban, AlertCircle,
-  Sparkles, ShieldCheck, Zap, Activity, ArrowRight, Building2, Receipt
+  Sparkles, ShieldCheck, Zap, Activity, ArrowRight, Building2, Receipt, Video, Calendar, Repeat
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -31,40 +31,39 @@ const STATUS_COLOR: Record<string, string> = {
 
 const INVOICE_STATUS_COLOR: Record<string, string> = {
   paid: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
-  pending: 'text-amber-600 dark:text-amber-400 bg-emerald-500/10 border border-amber-500/20',
+  pending: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20',
   overdue: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20',
 }
 
 function StatCard({ icon: Icon, label, value, sub, color, href }: any) {
   return (
     <motion.div 
-      whileHover={{ y: -3, scale: 1.01 }} 
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      whileHover={{ y: -2 }} 
+      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
       className="relative group"
     >
       <Link href={href || '#'}>
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-cyan-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        <Card className="bg-card border border-border/80 group-hover:border-indigo-500/30 transition-all duration-300 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md dark:border-border/60">
+        <Card className="bg-card border border-border group-hover:border-indigo-500/50 transition-all duration-200 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md">
           <CardContent className="p-5 sm:p-6 relative z-10">
             <div className="flex items-start justify-between mb-4">
               <div 
-                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 duration-300" 
+                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 duration-200" 
                 style={{ 
-                  background: `${color}12`,
-                  border: `1px solid ${color}25`
+                  background: `${color}18`,
+                  border: `1px solid ${color}35`
                 }}
               >
                 <Icon className="w-5 h-5" style={{ color }} />
               </div>
-              <div className="w-6 h-6 rounded-lg bg-slate-500/5 dark:bg-white/5 flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:bg-slate-500/10 dark:group-hover:bg-white/10 transition-colors duration-300">
+              <div className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:bg-accent transition-colors duration-200">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mb-1 font-mono">{value}</div>
-            <div className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground/80 transition-colors duration-300">{label}</div>
+            <div className="text-xs sm:text-sm font-semibold text-foreground/80">{label}</div>
             {sub && (
-              <div className="text-[11px] text-muted-foreground/60 mt-1 flex items-center gap-1">
-                <span className="w-1 h-1 rounded-full bg-indigo-500/60" />
+              <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1.5 font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                 {sub}
               </div>
             )}
@@ -77,12 +76,63 @@ function StatCard({ icon: Icon, label, value, sub, color, href }: any) {
 
 function EmptyState({ icon: Icon, message }: { icon: any; message: string }) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-muted-foreground/50 border border-dashed border-slate-200 dark:border-white/5 rounded-2xl bg-slate-500/[0.01] dark:bg-white/[0.01]">
-      <div className="w-12 h-12 rounded-full bg-slate-500/5 dark:bg-white/5 flex items-center justify-center mb-3">
-        <Icon className="w-6 h-6 opacity-40" />
+    <div className="flex flex-col items-center justify-center py-12 text-muted-foreground border border-dashed border-border rounded-2xl bg-muted/30">
+      <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
+        <Icon className="w-6 h-6 text-muted-foreground" />
       </div>
       <p className="text-sm font-medium">{message}</p>
     </div>
+  )
+}
+
+function ScheduledMeetsSection({ meetings }: { meetings: any[] }) {
+  return (
+    <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs relative z-10">
+      <CardHeader className="flex flex-row items-center justify-between pb-3 px-6 pt-5 border-b border-border">
+        <div className="flex items-center gap-2">
+          <Video className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <CardTitle className="text-sm sm:text-base font-bold text-foreground">Scheduled Meets</CardTitle>
+        </div>
+        <span className="text-xs font-semibold text-muted-foreground">{meetings.length} upcoming</span>
+      </CardHeader>
+      <CardContent className="p-6">
+        {meetings.length === 0 ? (
+          <EmptyState icon={Video} message="No meetings scheduled yet." />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {meetings.slice(0, 6).map((m: any) => (
+              <div key={m.id} className="p-4 rounded-xl border border-border bg-muted/30 flex flex-col justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 border border-indigo-600/20">
+                      {m.meet_label}
+                    </span>
+                    {m.recurrence && m.recurrence !== 'none' && (
+                      <span className="text-[10px] font-semibold text-muted-foreground capitalize flex items-center gap-1">
+                        <Repeat className="w-3 h-3" /> {m.recurrence}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm font-bold text-foreground truncate">{m.title}</p>
+                  {m.project?.name && (
+                    <p className="text-xs text-muted-foreground truncate">Project: {m.project.name}</p>
+                  )}
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 pt-0.5">
+                    <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                    {new Date(m.scheduled_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                  </p>
+                </div>
+                <Link href={`/dashboard/meet/${m.id}`}>
+                  <Button size="sm" className="w-full gap-1.5 font-semibold">
+                    <Video className="w-3.5 h-3.5" /> Join Meet
+                  </Button>
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
@@ -92,6 +142,11 @@ export default function DashboardPage() {
     queryKey: ['dashboard'],
     queryFn: () => dashboardApi.get() as any,
   })
+  const { data: meetingsData } = useQuery({
+    queryKey: ['meetings'],
+    queryFn: () => meetingsApi.list() as any,
+  })
+  const scheduledMeets = (meetingsData?.data || []).filter((m: any) => m.status !== 'ended' && m.status !== 'cancelled')
 
   const fmt = (n: number) => {
     if (n >= 10000000) return `₹${(n / 10000000).toFixed(1)}Cr`
@@ -104,17 +159,17 @@ export default function DashboardPage() {
     <div className="space-y-6 max-w-7xl animate-fade-in-up">
       <div className="flex justify-between items-center">
         <div>
-          <Skeleton className="h-8 w-44 bg-white/5 rounded-lg mb-2" />
-          <Skeleton className="h-4 w-60 bg-white/5 rounded-lg" />
+          <Skeleton className="h-8 w-44 bg-muted rounded-lg mb-2" />
+          <Skeleton className="h-4 w-60 bg-muted rounded-lg" />
         </div>
-        <Skeleton className="h-10 w-32 bg-white/5 rounded-xl hidden sm:block" />
+        <Skeleton className="h-10 w-32 bg-muted rounded-xl hidden sm:block" />
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-32 bg-white/5 rounded-2xl border border-white/5" />)}
+        {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-32 bg-muted rounded-2xl border border-border" />)}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Skeleton className="h-80 bg-white/5 rounded-2xl border border-white/5 lg:col-span-2" />
-        <Skeleton className="h-80 bg-white/5 rounded-2xl border border-white/5" />
+        <Skeleton className="h-80 bg-muted rounded-2xl border border-border lg:col-span-2" />
+        <Skeleton className="h-80 bg-muted rounded-2xl border border-border" />
       </div>
     </div>
   )
@@ -190,8 +245,8 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
           
           {/* Projects */}
-          <Card className="bg-slate-950/[0.02] dark:bg-card/20 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl">
-            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-950/[0.06] dark:border-white/5 px-6 pt-5">
+          <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-border px-6 pt-5">
               <div className="flex items-center gap-2">
                 <FolderKanban className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
                 <CardTitle className="text-sm sm:text-base font-bold text-foreground">Assigned Workspaces</CardTitle>
@@ -217,8 +272,8 @@ export default function DashboardPage() {
                         <span>Milestone Progress</span>
                         <span className="font-mono">{p.progress || 0}%</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-slate-950/[0.05] dark:bg-white/5 overflow-hidden">
-                        <div className="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 transition-all duration-500" style={{ width: `${p.progress || 0}%` }} />
+                      <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                        <div className="h-full bg-indigo-600 transition-all duration-500" style={{ width: `${p.progress || 0}%` }} />
                       </div>
                     </div>
                   </Link>
@@ -228,8 +283,8 @@ export default function DashboardPage() {
           </Card>
 
           {/* Invoices */}
-          <Card className="bg-slate-950/[0.02] dark:bg-card/20 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl">
-            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-950/[0.06] dark:border-white/5 px-6 pt-5">
+          <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-border px-6 pt-5">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
                 <CardTitle className="text-sm sm:text-base font-bold text-foreground">Recent Invoices</CardTitle>
@@ -264,6 +319,8 @@ export default function DashboardPage() {
           </Card>
 
         </div>
+
+        <ScheduledMeetsSection meetings={scheduledMeets} />
       </div>
     )
   }
@@ -285,7 +342,7 @@ export default function DashboardPage() {
           </div>
           <div className="flex gap-2">
             <Link href="/dashboard/invoices">
-              <Button size="sm" className="h-9 px-4 rounded-xl gradient-brand text-white border-0 font-bold text-xs">
+              <Button size="sm" className="h-9 px-4 rounded-xl font-semibold text-xs">
                 New Invoice
               </Button>
             </Link>
@@ -487,13 +544,13 @@ export default function DashboardPage() {
 
         <div className="flex items-center gap-2 flex-wrap">
           <Link href="/dashboard/ai">
-            <Button size="sm" className="h-9 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 border-0 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/35 transition-all duration-300">
-              <Sparkles className="w-3.5 h-3.5 text-white animate-spin-slow" />
+            <Button size="sm" className="h-9 px-4 rounded-xl font-semibold text-xs flex items-center gap-1.5 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5" />
               AI Proposal Generator
             </Button>
           </Link>
-          <Link href="/dashboard/projects/new">
-            <Button size="sm" className="h-9 px-4 rounded-xl bg-slate-950/[0.02] dark:bg-white/5 border border-slate-950/10 dark:border-white/10 hover:bg-slate-950/[0.05] dark:hover:bg-white/5 hover:border-slate-950/20 dark:hover:border-white/20 transition-all font-bold text-xs flex items-center gap-1.5">
+          <Link href="/dashboard/projects?new=1">
+            <Button variant="outline" size="sm" className="h-9 px-4 rounded-xl font-semibold text-xs flex items-center gap-1.5">
               Create Project
             </Button>
           </Link>
@@ -537,7 +594,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
 
         {/* Project Status Gauge */}
-        <Card className="bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl">
+        <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
           <CardHeader className="pb-3 px-6 pt-5 border-b border-slate-950/[0.06] dark:border-white/5 flex flex-row items-center justify-between">
             <CardTitle className="text-sm sm:text-base font-bold text-foreground">Workspace Metrics</CardTitle>
             <ShieldCheck className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
@@ -578,7 +635,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Task Tracking console */}
-        <Card className="bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl lg:col-span-2">
+        <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs lg:col-span-2">
           <CardHeader className="pb-3 px-6 pt-5 border-b border-slate-950/[0.06] dark:border-white/5 flex flex-row items-center justify-between">
             <CardTitle className="text-sm sm:text-base font-bold text-foreground">Internal Task Matrix</CardTitle>
             <CheckSquare className="w-4 h-4 text-amber-500 dark:text-amber-400" />
@@ -589,9 +646,9 @@ export default function DashboardPage() {
             ) : (
               <div className="space-y-6">
                 {[
-                  { label: 'Unassigned & Backlog', value: stats.taskStats?.todo || 0, total: stats.taskStats?.total, color: 'linear-gradient(90deg, #64748b, #475569)' },
-                  { label: 'Active Work In Progress', value: stats.taskStats?.in_progress || 0, total: stats.taskStats?.total, color: 'linear-gradient(90deg, #f59e0b, #d97706)' },
-                  { label: 'Completed Deliverables', value: stats.taskStats?.done || 0, total: stats.taskStats?.total, color: 'linear-gradient(90deg, #10b981, #059669)' },
+                  { label: 'Unassigned & Backlog', value: stats.taskStats?.todo || 0, total: stats.taskStats?.total, color: '#64748b' },
+                  { label: 'Active Work In Progress', value: stats.taskStats?.in_progress || 0, total: stats.taskStats?.total, color: '#f59e0b' },
+                  { label: 'Completed Deliverables', value: stats.taskStats?.done || 0, total: stats.taskStats?.total, color: '#10b981' },
                 ].map((item, idx) => (
                   <div key={idx} className="space-y-2">
                     <div className="flex justify-between text-xs font-semibold">
@@ -634,8 +691,8 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
         
         {/* Projects Stream */}
-        <Card className="bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl">
-          <CardHeader className="flex flex-row items-center justify-between pb-3 px-6 pt-5 border-b border-slate-950/[0.06] dark:border-white/5">
+        <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
+          <CardHeader className="flex flex-row items-center justify-between pb-3 px-6 pt-5 border-b border-border">
             <div className="flex items-center gap-2">
               <FolderKanban className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
               <CardTitle className="text-sm sm:text-base font-bold text-foreground">Recent Projects</CardTitle>
@@ -666,8 +723,8 @@ export default function DashboardPage() {
                     )}
                     <span className="font-mono text-[11px] text-foreground">{p.progress || 0}%</span>
                   </div>
-                  <div className="h-1 rounded-full bg-slate-950/[0.05] dark:bg-white/5 overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 transition-all duration-500" style={{ width: `${p.progress || 0}%` }} />
+                  <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                    <div className="h-full bg-indigo-600 transition-all duration-500" style={{ width: `${p.progress || 0}%` }} />
                   </div>
                 </Link>
               </div>
@@ -677,7 +734,7 @@ export default function DashboardPage() {
 
         {/* Financial Flow */}
         {user?.role !== 'manager' && (
-          <Card className="bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/5 rounded-2xl overflow-hidden shadow-xl">
+          <Card className="bg-card border border-border rounded-2xl overflow-hidden shadow-2xs">
             <CardHeader className="flex flex-row items-center justify-between pb-3 px-6 pt-5 border-b border-slate-950/[0.06] dark:border-white/5">
               <div className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -714,6 +771,8 @@ export default function DashboardPage() {
           </Card>
         )}
       </div>
+
+      <ScheduledMeetsSection meetings={scheduledMeets} />
     </div>
   )
 }

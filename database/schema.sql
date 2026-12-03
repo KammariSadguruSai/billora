@@ -333,6 +333,24 @@ CREATE TABLE IF NOT EXISTS notifications (
 );
 
 -- ============================================================
+-- PROJECT MEETINGS (Video / Audio / Screen Share)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS project_meetings (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  scheduled_at TIMESTAMPTZ NOT NULL,
+  duration_minutes INTEGER DEFAULT 30,
+  recurrence TEXT DEFAULT 'none' CHECK (recurrence IN ('none', 'daily', 'weekly', 'biweekly', 'monthly')),
+  meet_number INTEGER NOT NULL DEFAULT 1,
+  meet_label TEXT NOT NULL DEFAULT 'First Meet',
+  status TEXT DEFAULT 'scheduled' CHECK (status IN ('scheduled', 'live', 'ended', 'cancelled')),
+  created_by UUID REFERENCES profiles(id),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ============================================================
 -- ACTIVITY LOGS
 -- ============================================================
 CREATE TABLE IF NOT EXISTS activity_logs (

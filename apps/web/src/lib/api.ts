@@ -12,14 +12,10 @@ api.interceptors.request.use((config) => {
     const token = localStorage.getItem('pm_token')
     if (token) config.headers.Authorization = `Bearer ${token}`
 
-    // Dynamically replace localhost with actual IP when accessed on mobile/Wi-Fi
+    // Dynamically route through Next.js /api rewrite when accessed via LAN/Wi-Fi IP
     const hostname = window.location.hostname
     if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
-      if (config.baseURL && (config.baseURL.includes('localhost') || config.baseURL.includes('127.0.0.1'))) {
-        config.baseURL = config.baseURL
-          .replace('localhost', hostname)
-          .replace('127.0.0.1', hostname)
-      }
+      config.baseURL = '/api'
     }
   }
   return config
@@ -65,7 +61,17 @@ export const projectsApi = {
   update: (id: string, data: any) => api.patch(`/projects/${id}`, data),
   delete: (id: string) => api.delete(`/projects/${id}`),
   stats: (id: string) => api.get(`/projects/${id}/stats`),
+  logTime: (id: string, data: any) => api.post(`/projects/${id}/time`, data),
   updateMembers: (id: string, members: any[]) => api.post(`/projects/${id}/members`, { members }),
+}
+
+// ─── Meetings ─────────────────────────────────────────────────────────────────
+export const meetingsApi = {
+  list: (params?: any) => api.get('/meetings', { params }),
+  get: (id: string) => api.get(`/meetings/${id}`),
+  create: (data: any) => api.post('/meetings', data),
+  update: (id: string, data: any) => api.patch(`/meetings/${id}`, data),
+  delete: (id: string) => api.delete(`/meetings/${id}`),
 }
 
 // ─── Tasks ────────────────────────────────────────────────────────────────────

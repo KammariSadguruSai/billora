@@ -231,7 +231,7 @@ export function CheckoutDialog({ invoice, children, onSuccess }: { invoice: any,
                 className="space-y-5"
               >
                 {/* VPA Info Box */}
-                <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/20 p-4 rounded-2xl">
+                <div className="bg-indigo-500/8 border border-indigo-500/25 p-4 rounded-2xl">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-wider font-extrabold text-indigo-600 dark:text-indigo-400">Payee UPI VPA</p>
@@ -316,7 +316,7 @@ export function CheckoutDialog({ invoice, children, onSuccess }: { invoice: any,
                   <Button 
                     type="submit" 
                     disabled={loading} 
-                    className="w-full h-12 text-sm gradient-brand border-0 text-white font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all rounded-xl gap-2 cursor-pointer"
+                    className="w-full h-12 text-sm font-semibold shadow-sm rounded-xl gap-2 cursor-pointer"
                   >
                     {loading ? (
                       <div className="flex items-center gap-2">
@@ -410,7 +410,7 @@ export function CheckoutDialog({ invoice, children, onSuccess }: { invoice: any,
                   <Button 
                     type="submit" 
                     disabled={loading} 
-                    className="w-full h-12 text-sm gradient-brand border-0 text-white font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all rounded-xl cursor-pointer"
+                    className="w-full h-12 text-sm font-semibold shadow-sm rounded-xl cursor-pointer"
                   >
                     {loading ? (
                       <div className="flex items-center gap-2">
@@ -467,7 +467,7 @@ export function CheckoutDialog({ invoice, children, onSuccess }: { invoice: any,
                   <Button 
                     type="submit" 
                     disabled={loading} 
-                    className="w-full h-12 text-sm gradient-brand border-0 text-white font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all rounded-xl cursor-pointer"
+                    className="w-full h-12 text-sm font-semibold shadow-sm rounded-xl cursor-pointer"
                   >
                     {loading ? 'Submitting Transfer...' : `Confirm Bank Transfer (₹${amount.toLocaleString('en-IN')})`}
                   </Button>

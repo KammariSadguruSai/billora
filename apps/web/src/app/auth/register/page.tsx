@@ -37,76 +37,76 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen gradient-hero flex items-center justify-center p-4">
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm">
               <BarChart3 className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold gradient-text">Billora</span>
+            <span className="text-2xl font-bold text-foreground">Billora</span>
           </Link>
-          <h1 className="text-3xl font-bold mb-2">Create your account</h1>
-          <p className="text-gray-400">Start managing projects for free</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Create your account</h1>
+          <p className="text-muted-foreground">Start managing projects for free</p>
         </div>
 
-        <div className="glass-card p-8 rounded-2xl">
+        <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="text-sm font-medium text-gray-300 mb-2 block">Full Name</label>
+              <label className="text-sm font-semibold text-foreground mb-2 block">Full Name</label>
               <div className="relative">
-                <User className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                <Input {...register('full_name')} placeholder="John Doe" className="pl-10 bg-white/5 border-white/10" />
+                <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                <Input {...register('full_name')} placeholder="John Doe" className="pl-10" />
               </div>
-              {errors.full_name && <p className="text-red-400 text-xs mt-1">{errors.full_name.message as string}</p>}
+              {errors.full_name && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.full_name.message as string}</p>}
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 mb-2 block">Email</label>
+              <label className="text-sm font-semibold text-foreground mb-2 block">Email</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                <Input {...register('email')} type="email" placeholder="you@example.com" className="pl-10 bg-white/5 border-white/10" />
+                <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                <Input {...register('email')} type="email" placeholder="you@example.com" className="pl-10" />
               </div>
-              {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message as string}</p>}
+              {errors.email && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.email.message as string}</p>}
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 mb-2 block">WhatsApp Number *</label>
+              <label className="text-sm font-semibold text-foreground mb-2 block">WhatsApp Number *</label>
               <div className="relative">
-                <Phone className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                <Input {...register('phone')} placeholder="+91 9876543210" className="pl-10 bg-white/5 border-white/10" />
+                <Phone className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                <Input {...register('phone')} placeholder="+91 9876543210" className="pl-10" />
               </div>
-              {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone.message as string}</p>}
+              {errors.phone && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.phone.message as string}</p>}
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 mb-2 block">Company (Optional)</label>
+              <label className="text-sm font-semibold text-foreground mb-2 block">Company (Optional)</label>
               <div className="relative">
-                <Building className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                <Input {...register('company')} placeholder="Your Company" className="pl-10 bg-white/5 border-white/10" />
+                <Building className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                <Input {...register('company')} placeholder="Your Company" className="pl-10" />
               </div>
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 mb-2 block">Password</label>
+              <label className="text-sm font-semibold text-foreground mb-2 block">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                <Input {...register('password')} type={showPassword ? 'text' : 'password'} placeholder="Min 8 characters" className="pl-10 pr-10 bg-white/5 border-white/10" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3 text-gray-400">
+                <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                <Input {...register('password')} type={showPassword ? 'text' : 'password'} placeholder="Min 8 characters" className="pl-10 pr-10" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3 text-muted-foreground hover:text-foreground cursor-pointer">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              {errors.password && <p className="text-red-400 text-xs mt-1">{errors.password.message as string}</p>}
+              {errors.password && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.password.message as string}</p>}
             </div>
 
-            <Button type="submit" disabled={isLoading} className="w-full gradient-brand border-0 text-white py-5 text-base">
+            <Button type="submit" disabled={isLoading} className="w-full h-11 text-base font-semibold">
               {isLoading ? 'Creating account...' : 'Create Account'}
             </Button>
           </form>
 
-          <p className="text-center text-sm text-gray-400 mt-6">
+          <p className="text-center text-sm text-muted-foreground mt-6">
             Already have an account?{' '}
-            <Link href="/auth/login" className="text-indigo-400 hover:text-indigo-300 font-medium">Sign in</Link>
+            <Link href="/auth/login" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">Sign in</Link>
           </p>
         </div>
       </motion.div>

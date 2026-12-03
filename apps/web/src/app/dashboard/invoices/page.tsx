@@ -166,7 +166,7 @@ function CreateInvoiceDialog({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="gradient-brand border-0 text-white gap-2 font-bold" />}>
+      <DialogTrigger render={<Button className="gap-2 font-semibold" />}>
         <Plus className="w-4 h-4" /> New Invoice
       </DialogTrigger>
       <DialogContent className="glass border-slate-950/[0.06] dark:border-white/10 bg-white dark:bg-card max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl rounded-2xl">
@@ -232,7 +232,7 @@ function CreateInvoiceDialog({ onSuccess }: { onSuccess: () => void }) {
             </div>
           )}
 
-          <Button type="submit" disabled={isPending || isOverBudget} className="w-full gradient-brand border-0 text-white font-bold">
+          <Button type="submit" disabled={isPending || isOverBudget} className="w-full font-semibold">
             {isPending ? 'Creating...' : 'Create Invoice'}
           </Button>
         </form>
@@ -353,7 +353,7 @@ export default function InvoicesPage() {
                       )}
                       {user?.role === 'client' && parseFloat(inv.amount_due) > 0 && (
                         <CheckoutDialog invoice={inv}>
-                          <Button size="sm" className="h-7 text-[10px] px-2 gradient-brand border-0 text-white font-bold">Pay</Button>
+                          <Button size="sm" className="h-7 text-[11px] px-2.5 font-semibold">Pay</Button>
                         </CheckoutDialog>
                       )}
                     </div>

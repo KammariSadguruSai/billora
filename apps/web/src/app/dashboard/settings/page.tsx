@@ -163,7 +163,7 @@ export default function SettingsPage() {
                       <div className="relative shrink-0">
                         <Avatar className="w-20 h-20 ring-4 ring-indigo-500/20">
                           <AvatarImage src={user?.avatar_url} />
-                          <AvatarFallback className="text-2xl font-bold bg-gradient-to-br from-indigo-500/30 to-purple-500/30 text-white">
+                          <AvatarFallback className="text-2xl font-bold bg-indigo-600 text-white">
                             {user?.full_name?.charAt(0) || 'U'}
                           </AvatarFallback>
                         </Avatar>

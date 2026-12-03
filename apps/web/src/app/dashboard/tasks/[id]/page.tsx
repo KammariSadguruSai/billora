@@ -56,7 +56,17 @@ export default function TaskDetailPage() {
 
   const timeMutation = useMutation({
     mutationFn: (data: any) => tasksApi.logTime(id, { ...data, project_id: task?.project_id }) as any,
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['task', id] }); resetTime(); toast.success('Time logged!') },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['task', id] })
+      if (task?.project_id) {
+        qc.invalidateQueries({ queryKey: ['project-stats', task.project_id] })
+        qc.invalidateQueries({ queryKey: ['project', task.project_id] })
+        qc.invalidateQueries({ queryKey: ['project-tasks', task.project_id] })
+      }
+      qc.invalidateQueries({ queryKey: ['projects'] })
+      resetTime()
+      toast.success('Time logged!')
+    },
     onError: () => toast.error('Failed to log time'),
   })
 
@@ -101,18 +111,18 @@ export default function TaskDetailPage() {
           </div>
 
           {/* Time tracking */}
-          {task.estimated_hours > 0 && user?.role !== 'client' && (
-            <div className="glass-card bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/10 rounded-2xl p-5 shadow-xl">
-              <h3 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2"><Timer className="w-4 h-4 text-indigo-500 dark:text-indigo-400" /> Time Tracking</h3>
-              <div className="flex justify-between text-xs text-slate-500 dark:text-gray-400 mb-2 font-semibold">
+          {user?.role !== 'client' && (
+            <div className="bg-card border border-border rounded-2xl p-5 shadow-2xs">
+              <h3 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2"><Timer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> Time Tracking</h3>
+              <div className="flex justify-between text-xs text-muted-foreground mb-2 font-semibold">
                 <span>{task.logged_hours || 0}h logged</span>
-                <span>{task.estimated_hours}h estimated ({completionPct}%)</span>
+                {task.estimated_hours > 0 && <span>{task.estimated_hours}h estimated ({completionPct}%)</span>}
               </div>
-              <Progress value={completionPct} className="h-2 mb-4 bg-slate-950/[0.05] dark:bg-white/5" />
+              {task.estimated_hours > 0 && <Progress value={completionPct} className="h-2 mb-4 bg-muted" />}
               <form onSubmit={handleTime(d => timeMutation.mutate(d))} className="flex gap-2">
-                <Input {...regTime('hours', { required: true })} type="number" step="0.5" min="0.5" placeholder="Hours" className="bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground w-24" />
-                <Input {...regTime('description')} placeholder="What did you work on?" className="bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground flex-1" />
-                <Button type="submit" disabled={timeMutation.isPending} size="sm" className="gradient-brand border-0 text-white font-bold">Log</Button>
+                <Input {...regTime('hours', { required: true })} type="number" step="0.5" min="0.5" placeholder="Hours" className="w-24" />
+                <Input {...regTime('description')} placeholder="What did you work on?" className="flex-1" />
+                <Button type="submit" disabled={timeMutation.isPending} size="sm" className="font-semibold">Log</Button>
               </form>
             </div>
           )}
@@ -144,7 +154,7 @@ export default function TaskDetailPage() {
                 <div className="flex-1 flex gap-2">
                   <Input value={comment} onChange={e => setComment(e.target.value)} onKeyDown={e => e.key === 'Enter' && !e.shiftKey && comment.trim() && (e.preventDefault(), commentMutation.mutate(comment))}
                     placeholder="Add a comment..." className="bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground flex-1" />
-                  <Button onClick={() => comment.trim() && commentMutation.mutate(comment)} disabled={!comment.trim() || commentMutation.isPending} size="sm" className="gradient-brand border-0 text-white px-3 font-bold"><Send className="w-4 h-4" /></Button>
+                  <Button onClick={() => comment.trim() && commentMutation.mutate(comment)} disabled={!comment.trim() || commentMutation.isPending} size="sm" className="px-3 font-semibold"><Send className="w-4 h-4" /></Button>
                 </div>
               </div>
             )}

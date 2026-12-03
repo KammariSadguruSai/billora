@@ -212,19 +212,54 @@ router.post('/:id/comments', authenticate, async (req, res) => {
 // POST /api/tasks/:id/time
 router.post('/:id/time', authenticate, async (req, res) => {
   try {
-    const { hours, description, logged_date, project_id } = req.body;
+    const parsedHours = parseFloat(req.body.hours);
+    if (isNaN(parsedHours) || parsedHours <= 0) {
+      return res.status(400).json({ error: 'Hours must be a positive number' });
+    }
+
+    const { description, logged_date } = req.body;
+    let projectId = req.body.project_id;
+
+    // Resolve project_id from task if not provided
+    if (!projectId) {
+      const { data: taskRow } = await supabase
+        .from('tasks')
+        .select('project_id')
+        .eq('id', req.params.id)
+        .single();
+      projectId = taskRow?.project_id || null;
+    }
+
     const { data, error } = await supabase
       .from('time_logs')
-      .insert({ task_id: req.params.id, project_id, user_id: req.user.id, hours, description, logged_date })
+      .insert({
+        task_id: req.params.id,
+        project_id: projectId,
+        user_id: req.user.id,
+        hours: parsedHours,
+        description: description || null,
+        logged_date: logged_date || new Date().toISOString().split('T')[0],
+      })
       .select()
       .single();
 
     if (error) throw error;
 
-    // Update task logged hours
-    await supabase.rpc('increment_task_hours', { task_id: req.params.id, hours: parseFloat(hours) });
+    // Recompute and update task logged_hours directly
+    const { data: logs } = await supabase
+      .from('time_logs')
+      .select('hours')
+      .eq('task_id', req.params.id);
+
+    const totalTaskHours = logs?.reduce((sum, l) => sum + parseFloat(l.hours || 0), 0) || parsedHours;
+    await supabase
+      .from('tasks')
+      .update({ logged_hours: totalTaskHours })
+      .eq('id', req.params.id);
+
     res.status(201).json(data);
   } catch (err) {
+    console.error('Log task time error:', err);
     res.status(500).json({ error: 'Failed to log time' });
   }
 });

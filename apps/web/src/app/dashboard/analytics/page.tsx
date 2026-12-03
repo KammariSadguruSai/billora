@@ -23,8 +23,8 @@ const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'
 function MetricCard({ label, value, sub, trend, icon: Icon, color }: any) {
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 350, damping: 25 }}>
-      <Card className="relative overflow-hidden bg-card border border-border/80 shadow-2xs hover:shadow-xl hover:border-indigo-500/30 transition-all duration-300 rounded-2xl">
-        <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${color}`} />
+      <Card className="relative overflow-hidden bg-card border border-border shadow-2xs hover:shadow-md hover:border-indigo-500/40 transition-all duration-200 rounded-2xl">
+        <div className={`absolute top-0 left-0 right-0 h-1 ${color}`} />
         <CardContent className="p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-extrabold text-muted-foreground uppercase tracking-wider">{label}</span>
@@ -73,7 +73,7 @@ export default function AnalyticsPage() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card border border-border/80 p-6 rounded-2xl shadow-2xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
             sub="Collected from verified invoices"
             trend={12.4} 
             icon={DollarSign}
-            color="from-indigo-500 to-purple-500"
+            color="bg-indigo-600"
           />
           <MetricCard 
             label="Avg Project Completion" 
@@ -120,7 +120,7 @@ export default function AnalyticsPage() {
             sub="Work progress across active projects"
             trend={4.8} 
             icon={CheckCircle2}
-            color="from-emerald-500 to-teal-400"
+            color="bg-emerald-500"
           />
           <MetricCard 
             label="Task Resolution Rate" 
@@ -128,7 +128,7 @@ export default function AnalyticsPage() {
             sub="Completed vs total workspace tasks"
             trend={8.2} 
             icon={Activity}
-            color="from-amber-500 to-orange-400"
+            color="bg-amber-500"
           />
           <MetricCard 
             label="Team Hours Logged" 
@@ -136,7 +136,7 @@ export default function AnalyticsPage() {
             sub="Tracked across workspace tasks"
             trend={3.1} 
             icon={Clock}
-            color="from-purple-500 to-pink-500"
+            color="bg-sky-500"
           />
         </div>
       )}
@@ -156,27 +156,21 @@ export default function AnalyticsPage() {
           <CardContent className="pt-6">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={monthly} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="revenueBarGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6366f1" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.8} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.15)" vertical={false} />
-                <XAxis dataKey="month" stroke="#94a3b8" tick={{ fontSize: 11, fontWeight: 700 }} axisLine={false} tickLine={false} />
-                <YAxis stroke="#94a3b8" tick={{ fontSize: 11, fontWeight: 700 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${v >= 1000 ? v/1000 + 'K' : v}`} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.2)" vertical={false} />
+                <XAxis dataKey="month" stroke="#64748b" tick={{ fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                <YAxis stroke="#64748b" tick={{ fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${v >= 1000 ? v/1000 + 'K' : v}`} />
                 <Tooltip 
                   formatter={(v: any) => [`₹${Number(v).toLocaleString('en-IN')}`, 'Revenue']} 
                   contentStyle={{ 
                     background: 'hsl(var(--card))', 
                     border: '1px solid hsl(var(--border))', 
-                    borderRadius: '16px', 
-                    boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
-                    padding: '12px 16px'
+                    borderRadius: '12px', 
+                    boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
+                    padding: '10px 14px'
                   }} 
-                  labelStyle={{ color: 'hsl(var(--foreground))', fontWeight: 800, marginBottom: '4px' }} 
+                  labelStyle={{ color: 'hsl(var(--foreground))', fontWeight: 700, marginBottom: '4px' }} 
                 />
-                <Bar dataKey="revenue" fill="url(#revenueBarGrad)" radius={[8, 8, 0, 0]} maxBarSize={45} />
+                <Bar dataKey="revenue" fill="#4f46e5" radius={[6, 6, 0, 0]} maxBarSize={42} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -204,9 +198,10 @@ export default function AnalyticsPage() {
                         innerRadius={60} 
                         outerRadius={85} 
                         paddingAngle={4}
+                        cornerRadius={6}
                         dataKey="value"
                       >
-                        {statusData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} cornerRadius={6} />)}
+                        {statusData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                       </Pie>
                       <Tooltip 
                         contentStyle={{ 

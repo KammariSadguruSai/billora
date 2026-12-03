@@ -55,7 +55,7 @@ export default function AIPage() {
     <div className="max-w-4xl mx-auto h-full flex flex-col px-4 sm:px-0">
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -83,7 +83,7 @@ export default function AIPage() {
             {messages.map((msg, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === 'user' ? 'bg-indigo-500/10 dark:bg-indigo-500/20' : 'gradient-brand'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === 'user' ? 'bg-indigo-600/15' : 'bg-indigo-600'}`}>
                   {msg.role === 'user' ? <User className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> : <Bot className="w-4 h-4 text-white" />}
                 </div>
                 <div className={`max-w-[80%] ${msg.role === 'user' ? 'items-end' : 'items-start'} flex flex-col`}>
@@ -104,7 +104,7 @@ export default function AIPage() {
 
           {isLoading && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-              <div className="w-8 h-8 rounded-full gradient-brand flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
               <div className="bg-slate-950/[0.03] dark:bg-white/5 px-4 py-3 rounded-2xl rounded-tl-sm flex items-center gap-2 border border-slate-950/[0.05] dark:border-white/5">
@@ -122,7 +122,7 @@ export default function AIPage() {
             <Input value={input} onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), sendMessage())}
               placeholder="Ask anything about your projects, invoices, or team..." className="flex-1 bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground" disabled={isLoading} />
-            <Button onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="gradient-brand border-0 text-white px-4 font-bold rounded-xl shadow-md">
+            <Button onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="px-4 font-semibold rounded-xl shadow-sm">
               <Send className="w-4 h-4" />
             </Button>
           </div>

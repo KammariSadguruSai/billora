@@ -63,21 +63,21 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
 
         {/* Spotlight Search Box */}
         <div className="relative hidden md:block group">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/60 group-hover:text-muted-foreground transition-colors" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground transition-colors" />
           <input
             placeholder="Quick search..."
-            className="pl-9 pr-10 w-48 lg:w-56 bg-card border border-border/80 focus:border-indigo-500/50 h-9.5 text-xs rounded-xl text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-2xs transition-all duration-200"
+            className="pl-9 pr-10 w-48 lg:w-56 bg-card dark:bg-secondary/60 border border-border focus:border-indigo-500 h-9.5 text-xs rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-2xs transition-all duration-200"
           />
-          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:flex items-center gap-0.5 text-[9px] text-muted-foreground/50 font-mono bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/60 select-none font-bold">
+          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:flex items-center gap-0.5 text-[10px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded-md border border-border select-none font-semibold">
             <Command className="w-2.5 h-2.5" />K
           </kbd>
         </div>
 
         {/* Quick Creator CTA */}
         {['admin', 'manager'].includes(user?.role || '') && (
-          <Link href="/dashboard/projects/new" className="hidden sm:block">
-            <Button variant="gradient" size="sm" className="h-9.5 text-xs px-3.5 gap-1.5 rounded-xl font-bold">
-              <Plus className="w-3.5 h-3.5 text-white" />
+          <Link href="/dashboard/projects?new=1" className="hidden sm:block">
+            <Button variant="default" size="sm" className="h-9.5 text-xs px-3.5 gap-1.5 rounded-xl font-semibold">
+              <Plus className="w-3.5 h-3.5" />
               <span>Add Workspace</span>
             </Button>
           </Link>
@@ -86,39 +86,39 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         {/* Theme Controller */}
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          className="w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border/80 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer shadow-2xs"
+          className="w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border text-foreground/80 hover:text-foreground transition-all duration-200 cursor-pointer shadow-2xs"
           title="Switch appearance scheme"
         >
           {theme === 'dark'
-            ? <Sun className="w-4 h-4 text-indigo-400" />
-            : <Moon className="w-4 h-4 text-purple-600" />}
+            ? <Sun className="w-4 h-4 text-amber-400" />
+            : <Moon className="w-4 h-4 text-indigo-600" />}
         </button>
  
         {/* Alerts Center */}
         <Link href="/dashboard/notifications"
-          className="relative w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border/80 text-muted-foreground hover:text-foreground transition-all duration-200 shadow-2xs"
+          className="relative w-9.5 h-9.5 flex items-center justify-center rounded-xl bg-card hover:bg-accent border border-border text-foreground/80 hover:text-foreground transition-all duration-200 shadow-2xs"
           title="Activity notifications"
         >
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-indigo-500 border border-background rounded-full text-[9px] text-white flex items-center justify-center font-extrabold shadow-md shadow-indigo-500/20 animate-pulse">
+            <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-indigo-600 border border-background rounded-full text-[9px] text-white flex items-center justify-center font-bold">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
         </Link>
 
         {/* Divider bar */}
-        <div className="w-px h-5 bg-slate-200 dark:bg-white/5 mx-1 hidden sm:block" />
+        <div className="w-px h-5 bg-border mx-1 hidden sm:block" />
  
         {/* Spotlight Profile Link */}
-        <Link href="/dashboard/settings" className="flex items-center gap-2 group p-1 pr-2 rounded-xl hover:bg-slate-500/[0.02] dark:hover:bg-white/[0.02] border border-transparent hover:border-slate-200/60 dark:hover:border-white/5 transition-all duration-200">
-          <Avatar className="w-7 h-7 border border-slate-200 dark:border-white/15 ring-2 ring-transparent group-hover:ring-indigo-500/25 transition-all shadow-sm">
+        <Link href="/dashboard/settings" className="flex items-center gap-2 group p-1 pr-2 rounded-xl hover:bg-accent border border-transparent hover:border-border transition-all duration-200">
+          <Avatar className="w-7 h-7 border border-border ring-2 ring-transparent group-hover:ring-indigo-500/25 transition-all">
             <AvatarImage src={user?.avatar_url} />
-            <AvatarFallback className="text-[10px] bg-gradient-to-br from-indigo-500/10 to-purple-500/10 text-indigo-600 dark:text-indigo-300 font-extrabold">
+            <AvatarFallback className="text-[10px] bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-bold">
               {user?.full_name?.charAt(0)?.toUpperCase() || 'U'}
             </AvatarFallback>
           </Avatar>
-          <span className="text-xs font-bold text-muted-foreground group-hover:text-foreground transition-colors duration-200 truncate max-w-[85px] hidden lg:block">
+          <span className="text-xs font-semibold text-foreground/80 group-hover:text-foreground transition-colors duration-200 truncate max-w-[85px] hidden lg:block">
             {user?.full_name?.split(' ')[0]}
           </span>
         </Link>

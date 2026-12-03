@@ -9,17 +9,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs shadow-indigo-500/20 active:bg-primary/95",
+          "bg-primary text-primary-foreground hover:bg-indigo-700 dark:hover:bg-indigo-500 shadow-xs active:bg-indigo-800 border border-transparent",
         gradient:
-          "bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/35 border-0",
+          "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold shadow-sm border border-transparent",
         subtle:
-          "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 border border-indigo-500/20 font-semibold",
+          "bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600/20 border border-indigo-600/25 font-semibold",
         outline:
-          "border border-border/80 bg-card hover:bg-accent/80 hover:text-foreground text-foreground shadow-2xs dark:border-border/60",
+          "border border-border bg-card hover:bg-accent text-foreground shadow-2xs font-semibold",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border/40 font-semibold",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border font-semibold",
         ghost:
-          "hover:bg-accent/70 hover:text-foreground text-muted-foreground font-medium",
+          "hover:bg-accent text-foreground/80 hover:text-foreground font-medium",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-xs font-semibold",
         link: "text-primary underline-offset-4 hover:underline font-medium p-0 h-auto",
@@ -46,8 +46,9 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  asChild,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   return (
     <ButtonPrimitive
       data-slot="button"

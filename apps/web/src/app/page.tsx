@@ -116,8 +116,8 @@ export default function LandingPage() {
               <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-                Billora<span className="text-indigo-500">.ai</span>
+              <span className="font-bold text-xl tracking-tight text-foreground">
+                Billora<span className="text-indigo-600 dark:text-indigo-400">.ai</span>
               </span>
             </Link>
 
@@ -201,9 +201,9 @@ export default function LandingPage() {
               <Sparkles className="w-3.5 h-3.5" /> Experience The Next Generation AI Platform
             </span>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-foreground">
               Manage Projects.<br />
-              <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">Autopilot Invoices.</span><br />
+              <span className="text-indigo-600 dark:text-indigo-400">Autopilot Invoices.</span><br />
               Grow Your Agency.
             </h1>
 
@@ -243,7 +243,7 @@ export default function LandingPage() {
             { value: '₹50M+', label: 'Payments Handled' },
           ].map((s, i) => (
             <motion.div key={i} whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 15 }} transition={{ delay: i * 0.08 }} viewport={{ once: true }}>
-              <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">{s.value}</div>
+              <div className="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">{s.value}</div>
               <div className="text-xs sm:text-sm font-semibold text-muted-foreground mt-2 uppercase tracking-wider">{s.label}</div>
             </motion.div>
           ))}
@@ -254,7 +254,7 @@ export default function LandingPage() {
       <section id="interactive-demo" className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-12 sm:mb-16">
           <span className="text-xs font-bold text-indigo-500 uppercase tracking-widest bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20">Interactive Lab</span>
-          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Try it yourself in <span className="bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">real-time</span></h2>
+          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Try it yourself in <span className="text-indigo-600 dark:text-indigo-400">real-time</span></h2>
           <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">Click and interact with these live widgets to preview the premium user interface we created for you.</p>
         </div>
 
@@ -494,7 +494,7 @@ export default function LandingPage() {
       <section id="features" className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16 sm:mb-24">
           <span className="text-xs font-bold text-indigo-500 uppercase tracking-widest bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20">Features Suite</span>
-          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Everything you need to <span className="bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">scale</span></h2>
+          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Everything you need to <span className="text-indigo-600 dark:text-indigo-400">scale</span></h2>
           <p className="text-muted-foreground text-sm sm:text-base">An all-in-one professional kit replacing multiple expensive sub-services.</p>
         </div>
 
@@ -523,7 +523,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16 sm:mb-20">
             <span className="text-xs font-bold text-indigo-500 uppercase tracking-widest bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20">Social Proof</span>
-            <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Loved by <span className="bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">teams</span></h2>
+            <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight">Loved by <span className="text-indigo-600 dark:text-indigo-400">teams</span></h2>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
@@ -559,7 +559,7 @@ export default function LandingPage() {
       <section id="pricing" className="py-20 sm:py-28 max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-12 sm:mb-16">
           <span className="text-xs font-bold text-indigo-500 uppercase tracking-widest bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20">Flexible Plans</span>
-          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight"><span className="bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">Transparent</span> Pricing</h2>
+          <h2 className="text-3xl sm:text-5xl font-black mt-4 mb-4 tracking-tight"><span className="text-indigo-600 dark:text-indigo-400">Transparent</span> Pricing</h2>
           <p className="text-muted-foreground text-sm sm:text-base mb-8">Start free, scale on demand.</p>
 
           {/* Pricing Toggle */}
@@ -583,7 +583,11 @@ export default function LandingPage() {
               }`}
             >
               Yearly 
-              <span className="bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">Save 20%</span>
+              <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${
+                billingPeriod === 'yearly'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              }`}>Save 20%</span>
             </button>
           </div>
         </div>
@@ -606,7 +610,7 @@ export default function LandingPage() {
                 }`}
               >
                 {plan.highlight && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-md uppercase tracking-wider">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white shadow-md uppercase tracking-wider">
                     Most Popular
                   </div>
                 )}

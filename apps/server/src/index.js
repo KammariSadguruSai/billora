@@ -24,6 +24,7 @@ const aiRoutes = require('./routes/ai');
 const hrRoutes = require('./routes/hr');
 const payslipRoutes = require('./routes/payslips');
 const teamRoutes = require('./routes/teams');
+const meetingRoutes = require('./routes/meetings');
 
 const app = express();
 app.set('trust proxy', 1); // Trust first proxy (Render load balancer)
@@ -85,6 +86,7 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/hr', hrRoutes);
 app.use('/api/payslips', payslipRoutes);
 app.use('/api/teams', teamRoutes);
+app.use('/api/meetings', meetingRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -109,7 +111,7 @@ const initDatabase = require('./lib/initDatabase');
 
 const PORT = process.env.PORT || 5000;
 if (require.main === module) {
-  server.listen(PORT, () => {
+  server.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 PM Invoice Server running on port ${PORT}`);
     console.log(`📡 Socket.IO enabled`);
     console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);

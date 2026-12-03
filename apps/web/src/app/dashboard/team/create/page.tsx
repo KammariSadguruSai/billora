@@ -132,8 +132,7 @@ export default function CreateEmployeePage() {
               >
                 Add Another
               </button>
-              <Link href="/dashboard/team" className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white text-center transition-all"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+              <Link href="/dashboard/team" className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 text-center transition-colors shadow-sm">
                 View Team →
               </Link>
             </div>
@@ -154,8 +153,7 @@ export default function CreateEmployeePage() {
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Team
           </Link>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 0 20px rgba(99,102,241,0.3)' }}>
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -309,8 +307,7 @@ export default function CreateEmployeePage() {
 
           {/* Submit */}
           <button type="submit" disabled={loading}
-            className="w-full py-3.5 rounded-xl font-black text-sm text-white flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{ background: 'linear-gradient(135deg,#6366f1 0%,#8b5cf6 60%,#06b6d4 100%)', boxShadow: '0 0 24px rgba(99,102,241,0.35)' }}>
+            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
             {loading ? (
               <><RefreshCw className="w-4 h-4 animate-spin" /> Creating account…</>
             ) : (

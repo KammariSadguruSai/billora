@@ -48,3 +48,4 @@ lerna-debug.log*
 *.key
 .vercel
 *.tsbuildinfo
+apps/server/data/

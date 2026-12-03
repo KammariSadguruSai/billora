@@ -21,7 +21,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   // Show spinner while Zustand is still rehydrating from localStorage
   if (!_hasHydrated) {
     return (
-      <div className="min-h-screen gradient-hero flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <img src="/logo.svg" alt="Billora" className="h-12 w-auto opacity-80" />
           <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
@@ -33,7 +33,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   // Already hydrated but no user — redirect happening, show minimal spinner
   if (!user) {
     return (
-      <div className="min-h-screen gradient-hero flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
       </div>
     )

@@ -16,49 +16,49 @@ const NAV_GROUPS = [
   {
     label: 'Overview',
     items: [
-      { href: '/dashboard',           icon: LayoutDashboard, label: 'Dashboard',  color: '#818cf8', roles: ['admin','manager','finance','hr','member','client'] },
-      { href: '/dashboard/analytics', icon: TrendingUp,      label: 'Analytics',  color: '#34d399', roles: ['admin','manager'] },
+      { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', color: '#818cf8', roles: ['admin', 'manager', 'finance', 'hr', 'member', 'client'] },
+      { href: '/dashboard/analytics', icon: TrendingUp, label: 'Analytics', color: '#34d399', roles: ['admin', 'manager'] },
     ]
   },
   {
     label: 'Workspace',
     items: [
-      { href: '/dashboard/projects', icon: FolderKanban, label: 'Projects', color: '#818cf8', roles: ['admin','manager','member','client'] },
-      { href: '/dashboard/tasks',    icon: CheckSquare,  label: 'Tasks',    color: '#fbbf24', roles: ['admin','manager','member'] },
+      { href: '/dashboard/projects', icon: FolderKanban, label: 'Projects', color: '#818cf8', roles: ['admin', 'manager', 'member', 'client'] },
+      { href: '/dashboard/tasks', icon: CheckSquare, label: 'Tasks', color: '#fbbf24', roles: ['admin', 'manager', 'member'] },
     ]
   },
   {
     label: 'Finance',
     items: [
-      { href: '/dashboard/invoices',  icon: FileText,   label: 'Invoices',  color: '#34d399', roles: ['admin','finance','client'] },
-      { href: '/dashboard/payments',  icon: CreditCard, label: 'Payments',  color: '#60a5fa', roles: ['admin','finance'] },
-      { href: '/dashboard/payslips',  icon: Receipt,    label: 'Payslips',  color: '#a78bfa', roles: ['admin','finance','hr','member'] },
+      { href: '/dashboard/invoices', icon: FileText, label: 'Invoices', color: '#34d399', roles: ['admin', 'finance', 'client'] },
+      { href: '/dashboard/payments', icon: CreditCard, label: 'Payments', color: '#60a5fa', roles: ['admin', 'finance'] },
+      { href: '/dashboard/payslips', icon: Receipt, label: 'Payslips', color: '#a78bfa', roles: ['admin', 'finance', 'hr', 'member'] },
     ]
   },
   {
     label: 'People',
     items: [
-      { href: '/dashboard/clients', icon: Building2, label: 'Clients', color: '#c084fc', roles: ['admin','manager'] },
-      { href: '/dashboard/team',    icon: Users,     label: 'Team',    color: '#f472b6', roles: ['admin','manager','hr'] },
+      { href: '/dashboard/clients', icon: Building2, label: 'Clients', color: '#c084fc', roles: ['admin', 'manager'] },
+      { href: '/dashboard/team', icon: Users, label: 'Team', color: '#f472b6', roles: ['admin', 'manager', 'hr'] },
     ]
   },
   {
     label: 'Tools',
     items: [
-      { href: '/dashboard/chat',          icon: MessageSquare, label: 'Team Chat',    color: '#38bdf8', roles: ['admin','manager','finance','hr','member','client'] },
-      { href: '/dashboard/ai',            icon: Bot,           label: 'AI Assistant', color: '#a78bfa', roles: ['admin','manager'] },
-      { href: '/dashboard/notifications', icon: Bell,          label: 'Alerts',       color: '#fb923c', roles: ['admin','manager','finance','hr','member','client'] },
+      { href: '/dashboard/chat', icon: MessageSquare, label: 'Team Chat', color: '#38bdf8', roles: ['admin', 'manager', 'finance', 'hr', 'member', 'client'] },
+      { href: '/dashboard/ai', icon: Bot, label: 'AI Assistant', color: '#a78bfa', roles: ['admin', 'manager'] },
+      { href: '/dashboard/notifications', icon: Bell, label: 'Alerts', color: '#fb923c', roles: ['admin', 'manager', 'finance', 'hr', 'member', 'client'] },
     ]
   },
 ]
 
 const ROLE_BADGE: Record<string, { label: string; darkBg: string; darkText: string; lightBg: string; lightText: string }> = {
-  admin:   { label: 'Admin',   darkBg: 'rgba(239,68,68,0.12)',   darkText: '#f87171', lightBg: 'rgba(239,68,68,0.1)',   lightText: '#dc2626' },
+  admin: { label: 'Admin', darkBg: 'rgba(239,68,68,0.12)', darkText: '#f87171', lightBg: 'rgba(239,68,68,0.1)', lightText: '#dc2626' },
   manager: { label: 'Manager', darkBg: 'rgba(167,139,250,0.12)', darkText: '#c084fc', lightBg: 'rgba(167,139,250,0.1)', lightText: '#7c3aed' },
-  finance: { label: 'Finance', darkBg: 'rgba(52,211,153,0.12)',  darkText: '#34d399', lightBg: 'rgba(52,211,153,0.1)',  lightText: '#059669' },
-  hr:      { label: 'HR',      darkBg: 'rgba(244,114,182,0.12)', darkText: '#f472b6', lightBg: 'rgba(244,114,182,0.1)', lightText: '#db2777' },
-  member:  { label: 'Member',  darkBg: 'rgba(56,189,248,0.12)',  darkText: '#38bdf8', lightBg: 'rgba(56,189,248,0.1)',  lightText: '#0284c7' },
-  client:  { label: 'Client',  darkBg: 'rgba(251,191,36,0.12)',  darkText: '#fbbf24', lightBg: 'rgba(251,191,36,0.1)',  lightText: '#d97706' },
+  finance: { label: 'Finance', darkBg: 'rgba(52,211,153,0.12)', darkText: '#34d399', lightBg: 'rgba(52,211,153,0.1)', lightText: '#059669' },
+  hr: { label: 'HR', darkBg: 'rgba(244,114,182,0.12)', darkText: '#f472b6', lightBg: 'rgba(244,114,182,0.1)', lightText: '#db2777' },
+  member: { label: 'Member', darkBg: 'rgba(56,189,248,0.12)', darkText: '#38bdf8', lightBg: 'rgba(56,189,248,0.1)', lightText: '#0284c7' },
+  client: { label: 'Client', darkBg: 'rgba(251,191,36,0.12)', darkText: '#fbbf24', lightBg: 'rgba(251,191,36,0.1)', lightText: '#d97706' },
 }
 
 interface SidebarProps {
@@ -84,25 +84,21 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
       className={`flex flex-col h-full relative z-20 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] sidebar-glass
         ${collapsed ? 'w-[64px]' : 'w-[224px]'}`}
     >
-      {/* Top glow line — dark only */}
-      <div className="absolute top-0 left-0 right-0 h-px dark:block hidden bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent" />
-
       {/* ── Brand ── */}
-      <div className={`flex items-center h-16 px-4 gap-3 flex-shrink-0 border-b border-border/50 ${collapsed ? 'justify-center px-2' : ''}`}>
-        <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0 group">
-          <div
-            className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
-            style={{
-              background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 60%, #06b6d4 100%)',
-              boxShadow: '0 0 16px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
-            }}
-          >
-            <Sparkles className="w-4 h-4 text-white drop-shadow" />
-          </div>
-          {!collapsed && (
-            <span className="font-black text-[14px] tracking-tight text-foreground">
-              Billora<span className="text-indigo-500 dark:text-indigo-400">.ai</span>
-            </span>
+      <div className={`flex items-center h-[72px] px-3 gap-2 flex-shrink-0 border-b border-border ${collapsed ? 'justify-center px-2' : ''}`}>
+        <Link href="/dashboard" className="flex items-center shrink-0 group outline-none focus:outline-none">
+          {collapsed ? (
+            <img
+              src="/favicon.svg"
+              alt="Billora"
+              className="w-10 h-10 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+          ) : (
+            <img
+              src="/logo.svg"
+              alt="Billora"
+              className="h-13 w-auto max-w-[172px] rounded-xl object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           )}
         </Link>
 
@@ -124,7 +120,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
           return (
             <div key={group.label} className="space-y-0.5">
               {!collapsed && (
-                <p className="text-[9px] font-black uppercase tracking-[0.12em] px-2.5 pb-1.5 text-muted-foreground/50">
+                <p className="text-[10px] font-bold uppercase tracking-[0.1em] px-2.5 pb-1.5 text-muted-foreground">
                   {group.label}
                 </p>
               )}
@@ -135,17 +131,13 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                     key={item.href}
                     href={item.href}
                     title={collapsed ? item.label : undefined}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition-all duration-200 relative group
+                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-semibold transition-colors duration-150 relative group outline-none focus:outline-none focus-visible:outline-none
                       ${collapsed ? 'justify-center px-2' : ''}
                       ${active
-                        ? 'text-indigo-600 dark:text-indigo-300'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
+                        ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-600/10 dark:bg-indigo-500/15'
+                        : 'text-foreground/75 hover:text-foreground hover:bg-accent'
                       }
                     `}
-                    style={active ? {
-                      background: `${item.color}14`,
-                      boxShadow: `inset 0 0 0 1px ${item.color}20`,
-                    } : {}}
                   >
                     {/* Icon */}
                     <div
@@ -165,11 +157,11 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                       collapsed
                         ? <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full animate-pulse bg-orange-400" />
                         : <span
-                            className="ml-auto text-[9px] font-black rounded-full px-1.5 py-0.5 leading-none"
-                            style={{ background: `${item.color}20`, color: item.color, border: `1px solid ${item.color}30` }}
-                          >
-                            {unreadCount > 9 ? '9+' : unreadCount}
-                          </span>
+                          className="ml-auto text-[9px] font-black rounded-full px-1.5 py-0.5 leading-none"
+                          style={{ background: `${item.color}20`, color: item.color, border: `1px solid ${item.color}30` }}
+                        >
+                          {unreadCount > 9 ? '9+' : unreadCount}
+                        </span>
                     )}
 
                     {/* Collapsed tooltip */}
@@ -192,11 +184,11 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         <Link
           href="/dashboard/settings"
           title={collapsed ? 'Settings' : undefined}
-          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition-all duration-200 group
+          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-semibold transition-colors duration-150 group outline-none focus:outline-none focus-visible:outline-none
             ${collapsed ? 'justify-center px-2' : ''}
             ${pathname.startsWith('/dashboard/settings')
-              ? 'text-indigo-600 dark:text-indigo-300 bg-indigo-500/10'
-              : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'}
+              ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-600/10 dark:bg-indigo-500/15'
+              : 'text-foreground/75 hover:text-foreground hover:bg-accent'}
           `}
         >
           <div className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -248,7 +240,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
               <button
                 onClick={logout}
                 title="Sign out"
-                className="flex-shrink-0 p-1.5 rounded-lg text-muted-foreground/50 hover:text-red-500 hover:bg-red-500/10 transition-all duration-200"
+                className="flex-shrink-0 p-1.5 rounded-lg text-muted-foreground hover:text-rose-600 hover:bg-rose-500/10 transition-colors duration-150 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>

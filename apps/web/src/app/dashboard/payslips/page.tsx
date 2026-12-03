@@ -186,7 +186,7 @@ function CreatePayslipDialog({ open, onClose }: { open: boolean; onClose: () => 
           </div>
 
           {/* Summary Panel */}
-          <div className="rounded-2xl bg-gradient-to-br from-indigo-500/5 to-purple-500/5 border border-indigo-500/15 p-5 grid grid-cols-3 gap-4">
+          <div className="rounded-2xl bg-indigo-500/8 border border-indigo-500/20 p-5 grid grid-cols-3 gap-4">
             <div className="text-center">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">Gross Pay</p>
               <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">₹{grossSalary.toLocaleString('en-IN')}</p>
@@ -221,8 +221,7 @@ function CreatePayslipDialog({ open, onClose }: { open: boolean; onClose: () => 
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:scale-100"
-              style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 4px 14px rgba(99,102,241,0.3)' }}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-sm cursor-pointer disabled:opacity-60"
             >
               {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Receipt className="w-4 h-4" />}
               {createMutation.isPending ? 'Creating...' : 'Create Payslip'}
@@ -284,8 +283,7 @@ export default function PayslipsPage() {
         {isFinanceOrAdmin && (
           <button
             onClick={() => setShowCreate(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 4px 14px rgba(99,102,241,0.25)' }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Create Payslip
           </button>

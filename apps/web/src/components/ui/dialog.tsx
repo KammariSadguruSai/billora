@@ -14,8 +14,9 @@ function Dialog({ ...props }: DialogPrimitive.Root.Props) {
 function DialogTrigger({
   render,
   children,
+  asChild,
   ...props
-}: DialogPrimitive.Trigger.Props) {
+}: DialogPrimitive.Trigger.Props & { asChild?: boolean }) {
   let resolvedRender = render
   if (React.isValidElement(render) && children) {
     resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)

@@ -14,8 +14,9 @@ function Sheet({ ...props }: SheetPrimitive.Root.Props) {
 function SheetTrigger({
   render,
   children,
+  asChild,
   ...props
-}: SheetPrimitive.Trigger.Props) {
+}: SheetPrimitive.Trigger.Props & { asChild?: boolean }) {
   let resolvedRender = render
   if (React.isValidElement(render) && children) {
     resolvedRender = React.cloneElement(render as React.ReactElement<any>, {}, children)

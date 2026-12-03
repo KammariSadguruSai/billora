@@ -69,19 +69,19 @@ function AuthCallbackContent() {
   }, [searchParams, router, setToken, setUser])
 
   return (
-    <div className="min-h-screen gradient-hero flex items-center justify-center p-4 text-center">
-      <div className="glass-card p-10 rounded-2xl max-w-md w-full">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 text-center">
+      <div className="bg-card border border-border p-10 rounded-2xl max-w-md w-full shadow-sm">
         {error ? (
           <div>
-            <div className="text-red-400 mb-4 text-lg font-medium">Authentication Error</div>
-            <p className="text-gray-400 text-sm">{error}</p>
-            <p className="text-gray-500 text-xs mt-4">Redirecting to login...</p>
+            <div className="text-rose-500 mb-4 text-lg font-semibold">Authentication Error</div>
+            <p className="text-muted-foreground text-sm">{error}</p>
+            <p className="text-muted-foreground text-xs mt-4">Redirecting to login...</p>
           </div>
         ) : (
           <div>
-            <Loader2 className="w-12 h-12 text-indigo-400 mx-auto mb-4 animate-spin" />
-            <h2 className="text-xl font-bold text-white mb-2">Authenticating...</h2>
-            <p className="text-gray-400 text-sm">Please wait while we log you in securely.</p>
+            <Loader2 className="w-12 h-12 text-indigo-600 dark:text-indigo-400 mx-auto mb-4 animate-spin" />
+            <h2 className="text-xl font-bold text-foreground mb-2">Authenticating...</h2>
+            <p className="text-muted-foreground text-sm">Please wait while we log you in securely.</p>
           </div>
         )}
       </div>
@@ -92,8 +92,8 @@ function AuthCallbackContent() {
 export default function AuthCallbackPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen gradient-hero flex items-center justify-center p-4 text-center">
-        <Loader2 className="w-12 h-12 text-indigo-400 mx-auto animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 text-center">
+        <Loader2 className="w-12 h-12 text-indigo-600 dark:text-indigo-400 mx-auto animate-spin" />
       </div>
     }>
       <AuthCallbackContent />

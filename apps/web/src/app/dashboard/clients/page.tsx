@@ -26,7 +26,7 @@ function CreateClientDialog({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="gradient-brand border-0 text-white gap-2 font-bold" />}>
+      <DialogTrigger render={<Button className="gap-2 font-semibold" />}>
         <Plus className="w-4 h-4" /> Add Client
       </DialogTrigger>
       <DialogContent className="glass border-slate-950/[0.06] dark:border-white/10 bg-white dark:bg-card max-w-lg shadow-2xl rounded-2xl">
@@ -45,7 +45,7 @@ function CreateClientDialog({ onSuccess }: { onSuccess: () => void }) {
             <textarea {...register('address')} rows={2} placeholder="Full address..." className="w-full rounded-lg bg-slate-950/[0.01] dark:bg-white/5 border border-slate-950/[0.06] dark:border-white/10 text-sm px-3 py-2 text-foreground font-semibold placeholder-muted-foreground/50 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div><label className="text-sm text-slate-700 dark:text-gray-300 mb-1.5 block font-bold">Notes</label><Input {...register('notes')} placeholder="Any notes..." className="bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground font-semibold" /></div>
-          <Button type="submit" disabled={isPending} className="w-full gradient-brand border-0 text-white font-bold">{isPending ? 'Adding...' : 'Add Client'}</Button>
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">{isPending ? 'Adding...' : 'Add Client'}</Button>
         </form>
       </DialogContent>
     </Dialog>

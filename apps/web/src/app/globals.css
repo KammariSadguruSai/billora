@@ -42,7 +42,7 @@
    LIGHT MODE — Ultra-crisp, high-contrast, premium light
 ══════════════════════════════════════════════ */
 :root {
-  --background:          210 40% 98%;
+  --background:          210 30% 96%;
   --foreground:          222 47% 11%;
 
   --card:                0 0% 100%;
@@ -51,25 +51,25 @@
   --popover:             0 0% 100%;
   --popover-foreground:  222 47% 11%;
 
-  --primary:             243 75% 59%;
-  --primary-foreground:  210 40% 98%;
+  --primary:             239 84% 58%;
+  --primary-foreground:  0 0% 100%;
 
-  --secondary:           214 32% 93%;
-  --secondary-foreground: 222 47% 15%;
-  --muted:               214 32% 93%;
-  --muted-foreground:    215 25% 38%;
-  --accent:              214 32% 91%;
+  --secondary:           214 32% 91%;
+  --secondary-foreground: 222 47% 11%;
+  --muted:               210 30% 92%;
+  --muted-foreground:    215 22% 35%;
+  --accent:              214 32% 90%;
   --accent-foreground:   222 47% 11%;
 
-  --destructive:         0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive:         0 84% 55%;
+  --destructive-foreground: 0 0% 100%;
 
-  --border:              214 32% 88%;
-  --input:               214 32% 88%;
-  --ring:                243 75% 59%;
-  --radius:              0.875rem;
+  --border:              214 24% 85%;
+  --input:               214 24% 82%;
+  --ring:                239 84% 58%;
+  --radius:              0.75rem;
 
-  --chart-1: 243 75% 59%;
+  --chart-1: 239 84% 58%;
   --chart-2: 190 90% 42%;
   --chart-3: 142 70% 40%;
   --chart-4: 38  92% 50%;
@@ -77,39 +77,39 @@
 }
 
 /* ══════════════════════════════════════════════
-   DARK MODE — Premium deep slate with subtle neon glow
+   DARK MODE — Clean deep slate, crisp borders & high contrast
 ══════════════════════════════════════════════ */
 .dark {
-  --background:          224 71% 4%;
-  --foreground:          213 31% 96%;
+  --background:          222 47% 7%;
+  --foreground:          210 40% 98%;
 
-  --card:                224 60% 7%;
-  --card-foreground:     213 31% 96%;
+  --card:                222 39% 11%;
+  --card-foreground:     210 40% 98%;
 
-  --popover:             224 60% 7%;
-  --popover-foreground:  213 31% 96%;
+  --popover:             222 39% 12%;
+  --popover-foreground:  210 40% 98%;
 
-  --primary:             245 85% 68%;
+  --primary:             239 84% 64%;
   --primary-foreground:  0 0% 100%;
 
-  --secondary:           220 40% 11%;
-  --secondary-foreground: 215 20% 75%;
-  --muted:               220 40% 10%;
-  --muted-foreground:    215 22% 55%;
-  --accent:              220 40% 14%;
-  --accent-foreground:   213 31% 96%;
+  --secondary:           217 33% 17%;
+  --secondary-foreground: 210 40% 96%;
+  --muted:               217 33% 15%;
+  --muted-foreground:    215 20% 70%;
+  --accent:              217 33% 19%;
+  --accent-foreground:   210 40% 98%;
 
-  --destructive:         0 72% 51%;
+  --destructive:         0 72% 54%;
   --destructive-foreground: 0 0% 100%;
 
-  --border:              220 40% 12%;
-  --input:               220 40% 12%;
-  --ring:                245 85% 68%;
+  --border:              217 28% 20%;
+  --input:               217 28% 22%;
+  --ring:                239 84% 64%;
 
-  --chart-1: 245 85% 68%;
-  --chart-2: 188 96% 55%;
-  --chart-3: 142 72% 53%;
-  --chart-4: 38  95% 62%;
+  --chart-1: 239 84% 64%;
+  --chart-2: 188 90% 50%;
+  --chart-3: 142 72% 50%;
+  --chart-4: 38  95% 58%;
   --chart-5: 316 70% 60%;
 }
 
@@ -151,93 +151,78 @@ body {
    DESIGN TOKENS — SURFACE LAYERS
 ══════════════════════════════════════════════ */
 
-/* Sidebar glass */
+/* Sidebar surface */
 .sidebar-glass {
-  background: #ffffff;
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
 }
 
 .dark .sidebar-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(11, 15, 25, 0.98) 0%,
-    rgba(8, 12, 20, 0.99) 100%
-  );
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(24px) saturate(180%);
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
 }
 
-/* Topbar glass */
+/* Topbar surface */
 .topbar-glass {
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(20px) saturate(160%);
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
 }
 
 .dark .topbar-glass {
-  background: rgba(8, 12, 20, 0.85);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(20px) saturate(160%);
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
 }
 
-/* Generic glass card */
+/* Generic surface card */
 .glass {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
 }
 
 .dark .glass {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
 }
 
 .glass-card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
   border-radius: var(--radius);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
 
 .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  border-color: hsl(var(--primary) / 0.45);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
 }
 
 .dark .glass-card {
-  background: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
 }
 
 .dark .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 0 0 1px rgba(99,102,241,0.1), 0 12px 32px rgba(0,0,0,0.5);
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 /* ══════════════════════════════════════════════
-   GRADIENTS
+   SOLID BRAND UTILITIES (No Gradients)
 ══════════════════════════════════════════════ */
 .gradient-brand {
-  background: linear-gradient(135deg, hsl(245,85%,65%) 0%, hsl(272,80%,62%) 50%, hsl(196,90%,55%) 100%);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, hsl(245,85%,78%) 0%, hsl(272,80%,75%) 40%, hsl(196,90%,68%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: hsl(var(--primary));
 }
 
 .gradient-hero {
-  background:
-    radial-gradient(ellipse at 15% 40%,  hsla(245,85%,60%,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 15%,  hsla(196,90%,55%,0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 55% 85%,  hsla(316,70%,60%,0.07) 0%, transparent 50%),
-    hsl(var(--background));
+  background: hsl(var(--background));
 }
 
 /* ══════════════════════════════════════════════
@@ -294,13 +279,8 @@ body {
 .animate-float          { animation: float 3.5s ease-in-out infinite; }
 .animate-pulse-glow     { animation: pulse-glow 2.5s ease-in-out infinite; }
 .animate-shimmer        {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.03) 25%,
-    rgba(255,255,255,0.07) 50%,
-    rgba(255,255,255,0.03) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.8s infinite;
+  background: hsl(var(--muted));
+  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 .animate-fade-in-up     { animation: fadeInUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
 .animate-slide-in-left  { animation: slideInLeft 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
@@ -395,9 +375,9 @@ body {
    CHARTS
 ══════════════════════════════════════════════ */
 .recharts-tooltip-wrapper { z-index: 1000; }
-.recharts-cartesian-grid line { stroke: rgba(255,255,255,0.04); }
+.recharts-cartesian-grid line { stroke: hsl(var(--border)); stroke-opacity: 0.6; }
 .recharts-xAxis .recharts-text,
-.recharts-yAxis .recharts-text { fill: rgba(148,163,184,0.5); font-size: 11px; }
+.recharts-yAxis .recharts-text { fill: hsl(var(--muted-foreground)); font-size: 11px; }
 
 /* ══════════════════════════════════════════════
    LAYOUT GRIDS
@@ -427,10 +407,7 @@ body {
    HERO GRID BACKGROUND
 ══════════════════════════════════════════════ */
 .hero-grid-bg {
-  background-image:
-    linear-gradient(rgba(99,102,241,0.035) 1px, transparent 1px),
-    linear-gradient(to right, rgba(99,102,241,0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-color: hsl(var(--background));
 }
 
 /* ══════════════════════════════════════════════

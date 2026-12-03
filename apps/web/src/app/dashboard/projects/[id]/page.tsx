@@ -1,9 +1,9 @@
 'use client'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState, useEffect } from 'react'
-import { projectsApi, tasksApi, usersApi } from '@/lib/api'
+import { projectsApi, tasksApi, usersApi, meetingsApi } from '@/lib/api'
 import { useParams, useRouter } from 'next/navigation'
-import { ArrowLeft, BarChart3, CheckSquare, Users, Calendar, Settings, Kanban, List, Clock, TrendingUp, MessageCircle, Plus, ChevronRight, FileCheck, ClipboardList, HelpCircle, Trash2 } from 'lucide-react'
+import { ArrowLeft, BarChart3, CheckSquare, Users, Calendar, Settings, Kanban, List, Clock, TrendingUp, MessageCircle, Plus, ChevronRight, FileCheck, ClipboardList, HelpCircle, Trash2, Video, Repeat } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
@@ -101,7 +101,7 @@ function ApproveProjectDialog({ project, onSuccess }: { project: any, onSuccess:
             <label className="text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5 block">Approved Budget (₹)</label>
             <Input type="number" placeholder="e.g. 50000" value={budget} onChange={(e) => setBudget(e.target.value)} className="bg-slate-950/[0.01] dark:bg-white/5 border-slate-950/[0.06] dark:border-white/10 text-foreground" />
           </div>
-          <Button disabled={isPending} onClick={() => mutate()} className="w-full gradient-brand border-0 text-white">
+          <Button disabled={isPending} onClick={() => mutate()} className="w-full font-semibold">
             {isPending ? 'Approving...' : 'Confirm Approval'}
           </Button>
         </div>
@@ -211,7 +211,7 @@ function ManageMembersDialog({ project, onSuccess }: { project: any, onSuccess: 
               )
             })}
           </div>
-          <Button disabled={isPending} onClick={handleSave} className="w-full gradient-brand border-0 text-white font-bold">
+          <Button disabled={isPending} onClick={handleSave} className="w-full font-semibold">
             {isPending ? 'Saving...' : 'Save Member Roles'}
           </Button>
         </div>
@@ -272,8 +272,8 @@ function NewRequestDialog({ projectId, onSuccess }: { projectId: string; onSucce
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="gradient-brand border-0 text-white font-bold gap-2 self-start" />}>
-        <span className="flex items-center gap-2 cursor-pointer gradient-brand border-0 text-white px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-md"><Plus className="w-4 h-4" /> New Request</span>
+      <DialogTrigger render={<Button className="font-semibold gap-2 self-start" />}>
+        <Plus className="w-4 h-4" /> New Request
       </DialogTrigger>
       <DialogContent className="glass bg-white dark:bg-card border border-slate-950/[0.06] dark:border-white/10 max-w-md shadow-2xl rounded-2xl">
         <DialogHeader><DialogTitle className="text-lg font-extrabold">New Testing or Collaboration Request</DialogTitle></DialogHeader>
@@ -307,8 +307,189 @@ function NewRequestDialog({ projectId, onSuccess }: { projectId: string; onSucce
               })}
             </select>
           </div>
-          <Button type="submit" disabled={isPending} className="w-full gradient-brand border-0 text-white font-bold">
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">
             {isPending ? 'Sending...' : 'Send Request'}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function LogProjectHoursDialog({ projectId, tasks, onSuccess }: { projectId: string; tasks: any[]; onSuccess: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [hours, setHours] = useState('')
+  const [taskId, setTaskId] = useState('')
+  const [description, setDescription] = useState('')
+  const qc = useQueryClient()
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => projectsApi.logTime(projectId, {
+      hours: parseFloat(hours),
+      task_id: taskId || null,
+      description,
+    }) as any,
+    onSuccess: () => {
+      toast.success('Hours logged!')
+      qc.invalidateQueries({ queryKey: ['project-stats', projectId] })
+      qc.invalidateQueries({ queryKey: ['project-tasks', projectId] })
+      qc.invalidateQueries({ queryKey: ['project', projectId] })
+      setOpen(false)
+      setHours('')
+      setTaskId('')
+      setDescription('')
+      onSuccess()
+    },
+    onError: (err: any) => toast.error(err?.error || 'Failed to log hours'),
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!hours || parseFloat(hours) <= 0) {
+      toast.error('Please enter valid hours')
+      return
+    }
+    mutate()
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={
+        <button className="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition-colors cursor-pointer">
+          + Log
+        </button>
+      } />
+      <DialogContent className="bg-card border border-border max-w-md shadow-xl rounded-2xl">
+        <DialogHeader><DialogTitle className="text-lg font-bold text-foreground">Log Project Hours</DialogTitle></DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          <div>
+            <label className="text-sm font-semibold text-foreground mb-1.5 block">Hours *</label>
+            <Input type="number" step="0.5" min="0.5" placeholder="e.g. 2.5" value={hours} onChange={e => setHours(e.target.value)} required />
+          </div>
+          {tasks.length > 0 && (
+            <div>
+              <label className="text-sm font-semibold text-foreground mb-1.5 block">Task (Optional)</label>
+              <select value={taskId} onChange={e => setTaskId(e.target.value)} className="w-full rounded-xl bg-card dark:bg-secondary/50 border border-border text-sm px-3 py-2 text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/25">
+                <option value="">General project work</option>
+                {tasks.map((t: any) => <option key={t.id} value={t.id}>{t.title}</option>)}
+              </select>
+            </div>
+          )}
+          <div>
+            <label className="text-sm font-semibold text-foreground mb-1.5 block">Description</label>
+            <textarea rows={2} placeholder="What did you work on?" value={description} onChange={e => setDescription(e.target.value)} className="w-full rounded-xl bg-card dark:bg-secondary/50 border border-border text-sm px-3 py-2 text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/25" />
+          </div>
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">
+            {isPending ? 'Logging...' : 'Save Hours'}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function ScheduleMeetDialog({ projectId, nextNumber, onSuccess }: { projectId: string; nextNumber: number; onSuccess: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [title, setTitle] = useState('')
+  const [scheduledAt, setScheduledAt] = useState('')
+  const [duration, setDuration] = useState('30')
+  const [recurrence, setRecurrence] = useState('none')
+  const [description, setDescription] = useState('')
+  const qc = useQueryClient()
+
+  const ordinalLabel = (n: number) => {
+    const words = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth']
+    if (n >= 1 && n <= 10) return `${words[n]} Meet`
+    return `${n}th Meet`
+  }
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => meetingsApi.create({
+      project_id: projectId,
+      title,
+      scheduled_at: new Date(scheduledAt).toISOString(),
+      duration_minutes: Number(duration) || 30,
+      recurrence,
+      description,
+    }) as any,
+    onSuccess: (res: any) => {
+      toast.success(`${res?.meet_label || 'Meeting'} scheduled & client notified!`)
+      qc.invalidateQueries({ queryKey: ['project-meetings', projectId] })
+      qc.invalidateQueries({ queryKey: ['meetings'] })
+      setOpen(false)
+      setTitle('')
+      setScheduledAt('')
+      setDuration('30')
+      setRecurrence('none')
+      setDescription('')
+      onSuccess()
+    },
+    onError: (err: any) => toast.error(err?.error || 'Failed to schedule meet'),
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!title.trim() || !scheduledAt) {
+      toast.error('Please enter a meeting title and date/time')
+      return
+    }
+    mutate()
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={
+        <Button variant="outline" className="w-full sm:w-auto gap-2 border-indigo-500/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/10">
+          <Video className="w-4 h-4" /> Schedule Meet
+        </Button>
+      } />
+      <DialogContent className="bg-card border border-border max-w-md shadow-xl rounded-2xl">
+        <DialogHeader>
+          <DialogTitle className="text-lg font-bold text-foreground flex items-center gap-2">
+            <Video className="w-5 h-5 text-indigo-600 dark:text-indigo-400" /> Schedule Client Meet
+          </DialogTitle>
+        </DialogHeader>
+        <div className="rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-2.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
+          <span>Auto Meet Label: <strong className="font-bold">{ordinalLabel(nextNumber)}</strong></span>
+          <span>Auto-notifies client</span>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+          <div>
+            <label className="text-sm font-semibold text-foreground mb-1.5 block">Meeting Title *</label>
+            <Input placeholder="e.g. Project Kickoff / Sprint Review" value={title} onChange={e => setTitle(e.target.value)} required />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm font-semibold text-foreground mb-1.5 block">Date & Time *</label>
+              <Input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required />
+            </div>
+            <div>
+              <label className="text-sm font-semibold text-foreground mb-1.5 block">Duration</label>
+              <select value={duration} onChange={e => setDuration(e.target.value)} className="w-full h-9.5 rounded-xl bg-card dark:bg-secondary/50 border border-border text-sm px-3 text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/25">
+                <option value="15">15 mins</option>
+                <option value="30">30 mins</option>
+                <option value="45">45 mins</option>
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className="text-sm font-semibold text-foreground mb-1.5 block">Recurrence</label>
+            <select value={recurrence} onChange={e => setRecurrence(e.target.value)} className="w-full h-9.5 rounded-xl bg-card dark:bg-secondary/50 border border-border text-sm px-3 text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/25">
+              <option value="none">Does not repeat (One-time)</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="biweekly">Bi-weekly (Every 2 weeks)</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div>
+            <label className="text-sm font-semibold text-foreground mb-1.5 block">Agenda / Notes (Optional)</label>
+            <textarea rows={2} placeholder="Topics to discuss with the client..." value={description} onChange={e => setDescription(e.target.value)} className="w-full rounded-xl bg-card dark:bg-secondary/50 border border-border text-sm px-3 py-2 text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/25" />
+          </div>
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">
+            {isPending ? 'Scheduling...' : `Schedule ${ordinalLabel(nextNumber)}`}
           </Button>
         </form>
       </DialogContent>
@@ -337,6 +518,21 @@ export default function ProjectDetailPage() {
     queryFn: () => tasksApi.list({ project_id: id, limit: 50 }) as any,
   })
 
+  const { data: meetingsData } = useQuery({
+    queryKey: ['project-meetings', id],
+    queryFn: () => meetingsApi.list({ project_id: id }) as any,
+  })
+
+  const deleteMeetMutation = useMutation({
+    mutationFn: (meetId: string) => meetingsApi.delete(meetId) as any,
+    onSuccess: () => {
+      toast.success('Meeting removed')
+      qc.invalidateQueries({ queryKey: ['project-meetings', id] })
+      qc.invalidateQueries({ queryKey: ['meetings'] })
+    },
+    onError: () => toast.error('Failed to remove meeting'),
+  })
+
   if (isLoading) return (
     <div className="space-y-6 max-w-5xl">
       <Skeleton className="h-10 w-64" />
@@ -351,6 +547,7 @@ export default function ProjectDetailPage() {
   const tasks = allTasks.filter((t: any) => !t.tags?.includes('testing_request') && !t.tags?.includes('collaboration_request'))
   const requestTasks = allTasks.filter((t: any) => t.tags?.includes('testing_request') || t.tags?.includes('collaboration_request'))
   const members = project.project_members || []
+  const meetings = meetingsData?.data || []
 
   const is100Percent = Number(project.progress || 0) >= 100
   const statusKey = (is100Percent && project.status !== 'cancelled') ? 'completed' : project.status
@@ -366,7 +563,7 @@ export default function ProjectDetailPage() {
       <div className="glass-card bg-slate-950/[0.02] dark:bg-card/25 backdrop-blur-md border border-slate-950/[0.06] dark:border-white/10 rounded-2xl p-6 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl gradient-brand flex items-center justify-center" style={{ background: project.color + '20' }}>
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center border border-border" style={{ background: (project.color || '#6366f1') + '18' }}>
               <BarChart3 className="w-7 h-7" style={{ color: project.color || '#6366f1' }} />
             </div>
             <div>
@@ -382,6 +579,9 @@ export default function ProjectDetailPage() {
           <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
             {['admin', 'manager'].includes(user?.role || '') && project.status === 'planning' && (
               <ApproveProjectDialog project={project} onSuccess={() => {}} />
+            )}
+            {user?.role !== 'client' && (
+              <ScheduleMeetDialog projectId={id} nextNumber={meetings.length + 1} onSuccess={() => {}} />
             )}
             {['admin', 'manager'].includes(user?.role || '') && project.client && (
               <Button onClick={() => {
@@ -413,17 +613,20 @@ export default function ProjectDetailPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
           {[
             { icon: CheckSquare, label: 'Tasks', value: stats?.tasks?.total || 0, sub: `${stats?.tasks?.done || 0} done`, color: '#6366f1' },
-            { icon: Clock, label: 'Hours Logged', value: `${stats?.totalHours?.toFixed(1) || 0}h`, color: '#10b981' },
+            { icon: Clock, label: 'Hours Logged', value: `${stats?.totalHours?.toFixed(1) || 0}h`, color: '#10b981', isHours: true },
             { icon: TrendingUp, label: 'Billed', value: `₹${((stats?.totalBilled || 0)/1000).toFixed(1)}K`, color: '#f59e0b' },
             { icon: Users, label: 'Members', value: members.length, color: '#8b5cf6' },
-          ].map((s, i) => (
-            <div key={i} className="bg-slate-950/[0.02] dark:bg-white/3 border border-slate-950/[0.06] dark:border-white/5 rounded-xl p-3">
+          ].map((s: any, i) => (
+            <div key={i} className="bg-muted/40 border border-border rounded-xl p-3">
               <div className="flex items-center gap-2 mb-1">
                 <s.icon className="w-3.5 h-3.5" style={{ color: s.color }} />
-                <span className="text-xs text-slate-500 dark:text-gray-400">{s.label}</span>
+                <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
+                {s.isHours && user?.role !== 'client' && (
+                  <LogProjectHoursDialog projectId={id} tasks={tasks} onSuccess={() => {}} />
+                )}
               </div>
-              <div className="text-lg font-bold">{s.value}</div>
-              {s.sub && <div className="text-xs text-slate-400 dark:text-gray-500">{s.sub}</div>}
+              <div className="text-lg font-bold text-foreground">{s.value}</div>
+              {s.sub && <div className="text-xs text-muted-foreground">{s.sub}</div>}
             </div>
           ))}
         </div>
@@ -433,6 +636,7 @@ export default function ProjectDetailPage() {
       <Tabs defaultValue="tasks">
         <TabsList className="bg-slate-950/[0.02] dark:bg-white/5 border border-slate-950/[0.06] dark:border-white/10 flex-wrap h-auto p-1 gap-1">
           <TabsTrigger value="tasks">Tasks ({tasks.length})</TabsTrigger>
+          <TabsTrigger value="meetings">Scheduled Meets ({meetings.length})</TabsTrigger>
           <TabsTrigger value="members">Members ({members.length})</TabsTrigger>
           <TabsTrigger value="testing">Testing & Collab ({requestTasks.length})</TabsTrigger>
           <TabsTrigger value="milestones">Milestones ({(project.milestones || []).length})</TabsTrigger>
@@ -635,6 +839,80 @@ export default function ProjectDetailPage() {
               </div>
             ))}
           </div>
+        </TabsContent>
+
+        {/* Scheduled Meets Tab */}
+        <TabsContent value="meetings" className="mt-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <Video className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> Scheduled Meets
+            </h3>
+            {user?.role !== 'client' && (
+              <ScheduleMeetDialog projectId={id} nextNumber={meetings.length + 1} onSuccess={() => {}} />
+            )}
+          </div>
+
+          {meetings.length === 0 ? (
+            <div className="text-center py-12 bg-card border border-dashed border-border rounded-2xl text-muted-foreground">
+              <Video className="w-10 h-10 mx-auto mb-3 opacity-40" />
+              <p className="text-sm font-medium">No meetings scheduled for this project yet.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {meetings.map((m: any) => (
+                <div key={m.id} className="bg-card border border-border rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <Badge className="bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 border-indigo-600/25 font-bold">
+                        {m.meet_label}
+                      </Badge>
+                      <div className="flex items-center gap-1.5">
+                        {m.recurrence && m.recurrence !== 'none' && (
+                          <Badge variant="outline" className="text-[11px] capitalize flex items-center gap-1">
+                            <Repeat className="w-3 h-3" /> {m.recurrence}
+                          </Badge>
+                        )}
+                        <Badge variant={m.status === 'live' ? 'success' : 'secondary'} className="text-[11px] capitalize">
+                          {m.status}
+                        </Badge>
+                      </div>
+                    </div>
+                    <h4 className="text-base font-bold text-foreground">{m.title}</h4>
+                    {m.description && <p className="text-xs text-muted-foreground line-clamp-2">{m.description}</p>}
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-medium pt-1">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                        {new Date(m.scheduled_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                        {m.duration_minutes || 30}m
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-3 border-t border-border">
+                    <Link href={`/dashboard/meet/${m.id}`} className="flex-1">
+                      <Button className="w-full gap-2 font-semibold" size="sm">
+                        <Video className="w-4 h-4" /> Join Meet
+                      </Button>
+                    </Link>
+                    {user?.role !== 'client' && (
+                      <Button
+                        variant="outline"
+                        size="icon-sm"
+                        onClick={() => { if (confirm('Remove this scheduled meet?')) deleteMeetMutation.mutate(m.id) }}
+                        className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10"
+                        title="Delete Meet"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </div>

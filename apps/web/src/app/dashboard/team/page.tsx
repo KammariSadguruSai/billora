@@ -60,8 +60,7 @@ export default function TeamPage() {
         </div>
         {['admin', 'hr'].includes(user?.role || '') && (
           <Link href="/dashboard/team/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 4px 14px rgba(99,102,241,0.25)' }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" /> Add Employee
           </Link>

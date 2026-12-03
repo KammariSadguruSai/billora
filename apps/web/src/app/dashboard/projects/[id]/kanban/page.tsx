@@ -97,7 +97,7 @@ function AddTaskButton({ projectId, status, onSuccess }: { projectId: string; st
             </select>
             <Input {...register('due_date')} type="date" className="bg-white/5 border-white/10 text-sm" />
           </div>
-          <Button type="submit" disabled={isPending} className="w-full gradient-brand border-0 text-white">Add Task</Button>
+          <Button type="submit" disabled={isPending} className="w-full font-semibold">Add Task</Button>
         </form>
       </DialogContent>
     </Dialog>

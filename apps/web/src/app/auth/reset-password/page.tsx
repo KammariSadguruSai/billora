@@ -98,45 +98,45 @@ export default function ResetPasswordPage() {
   const strength = passwordStrength()
 
   return (
-    <div className="min-h-screen gradient-hero flex items-center justify-center p-4">
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm">
               <BarChart3 className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold gradient-text">Billora</span>
+            <span className="text-2xl font-bold text-foreground">Billora</span>
           </Link>
-          <h1 className="text-3xl font-bold mb-2">Set New Password</h1>
-          <p className="text-gray-400">Choose a strong password for your account</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Set New Password</h1>
+          <p className="text-muted-foreground">Choose a strong password for your account</p>
         </div>
 
-        <div className="glass-card p-8 rounded-2xl">
+        <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
           {/* Loading state */}
           {pageState === 'loading' && (
             <div className="text-center py-10">
-              <Loader2 className="w-12 h-12 text-indigo-400 mx-auto mb-4 animate-spin" />
-              <p className="text-gray-400">Verifying your reset link...</p>
+              <Loader2 className="w-12 h-12 text-indigo-600 dark:text-indigo-400 mx-auto mb-4 animate-spin" />
+              <p className="text-muted-foreground">Verifying your reset link...</p>
             </div>
           )}
 
           {/* Error state */}
           {pageState === 'error' && (
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-6">
-              <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="w-8 h-8 text-red-400" />
+              <div className="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center mx-auto mb-4">
+                <AlertCircle className="w-8 h-8 text-rose-500" />
               </div>
-              <h2 className="text-xl font-bold mb-2 text-red-300">Link Invalid or Expired</h2>
-              <p className="text-gray-400 text-sm mb-6">{errorMsg}</p>
+              <h2 className="text-xl font-bold mb-2 text-rose-500">Link Invalid or Expired</h2>
+              <p className="text-muted-foreground text-sm mb-6">{errorMsg}</p>
               <div className="flex flex-col gap-3">
                 <Link href="/auth/forgot-password">
-                  <Button className="w-full gradient-brand border-0 text-white">
+                  <Button className="w-full">
                     Request New Reset Link
                   </Button>
                 </Link>
                 <Link href="/auth/login">
-                  <Button variant="outline" className="w-full border-white/10">
+                  <Button variant="outline" className="w-full">
                     Back to Sign In
                   </Button>
                 </Link>
@@ -147,14 +147,14 @@ export default function ResetPasswordPage() {
           {/* Success state */}
           {pageState === 'success' && (
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-6">
-              <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle className="w-8 h-8 text-green-400" />
+              <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle className="w-8 h-8 text-emerald-500" />
               </div>
-              <h2 className="text-xl font-bold mb-2">Password Updated!</h2>
-              <p className="text-gray-400 text-sm mb-2">Your password has been changed successfully.</p>
-              <p className="text-gray-500 text-xs mb-6">Redirecting to sign in page...</p>
+              <h2 className="text-xl font-bold text-foreground mb-2">Password Updated!</h2>
+              <p className="text-muted-foreground text-sm mb-2">Your password has been changed successfully.</p>
+              <p className="text-muted-foreground text-xs mb-6">Redirecting to sign in page...</p>
               <Link href="/auth/login">
-                <Button className="w-full gradient-brand border-0 text-white">
+                <Button className="w-full">
                   Sign In Now
                 </Button>
               </Link>
@@ -237,7 +237,7 @@ export default function ResetPasswordPage() {
               <Button
                 type="submit"
                 disabled={submitting || !password || !confirmPassword || password !== confirmPassword}
-                className="w-full gradient-brand border-0 text-white py-5 text-base"
+                className="w-full h-11 text-base font-semibold"
               >
                 {submitting ? (
                   <span className="flex items-center gap-2">
@@ -251,7 +251,7 @@ export default function ResetPasswordPage() {
 
               <Link
                 href="/auth/login"
-                className="flex items-center justify-center text-sm text-gray-400 hover:text-white transition-colors"
+                className="flex items-center justify-center text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
               >
                 Back to Sign In
               </Link>
