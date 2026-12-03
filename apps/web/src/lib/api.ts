@@ -1,8 +1,11 @@
 import axios from 'axios'
 
+const rawApiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '')
+const defaultBaseURL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`
+
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
-  timeout: 30000,
+  baseURL: defaultBaseURL,
+  timeout: 60000,
   withCredentials: false,
 })
 

@@ -138,9 +138,10 @@ function ScheduledMeetsSection({ meetings }: { meetings: any[] }) {
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['dashboard'],
     queryFn: () => dashboardApi.get() as any,
+    retry: 2,
   })
   const { data: meetingsData } = useQuery({
     queryKey: ['meetings'],
@@ -176,12 +177,20 @@ export default function DashboardPage() {
 
   if (isError) return (
     <div className="max-w-7xl space-y-4 animate-fade-in-up">
-      <div className="flex items-center gap-3 p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400">
-        <AlertCircle className="w-5 h-5 flex-shrink-0" />
-        <div>
-          <h3 className="font-semibold text-sm">System connection error</h3>
-          <p className="text-xs text-rose-400/80 mt-0.5">Failed to fetch live dashboard telemetry. Please ensure your backend is accessible and refresh.</p>
+      <div className="flex items-center justify-between gap-3 p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 dark:text-rose-400">
+        <div className="flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <div>
+            <h3 className="font-semibold text-sm">System connection error</h3>
+            <p className="text-xs opacity-90 mt-0.5">
+              Failed to fetch live dashboard telemetry
+              {(error as any)?.error || (error as any)?.message ? `: ${(error as any)?.error || (error as any)?.message}` : '. Please ensure your backend is accessible and refresh.'}
+            </p>
+          </div>
         </div>
+        <Button size="sm" variant="outline" onClick={() => refetch()} className="shrink-0">
+          Retry
+        </Button>
       </div>
     </div>
   )
